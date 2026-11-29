@@ -1,0 +1,90 @@
+{
+  "device": "cpu",
+  "checks": 14,
+  "results": [
+    {
+      "version": 1,
+      "image": "bacteria/1692335403904.jpg",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 1,
+      "image": "fungi/1692333632420.jpg",
+      "prediction": "fungi",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 1,
+      "image": "healthy/1692336758850.jpg",
+      "prediction": "healthy",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 1,
+      "image": "nematode/20230712_120750.jpg",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 1,
+      "image": "pest/1692332350450.jpg",
+      "prediction": "pest",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 1,
+      "image": "phytophthora/1692332350385.jpg",
+      "prediction": "fungi",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 1,
+      "image": "virus/1692338650371.jpg",
+      "prediction": "fungi",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 5,
+      "image": "bacteria/1692335403904.jpg",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 5,
+      "image": "fungi/1692333632420.jpg",
+      "prediction": "virus",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 5,
+      "image": "healthy/1692336758850.jpg",
+      "prediction": "healthy",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 5,
+      "image": "nematode/20230712_120750.jpg",
+      "prediction": "pest",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 5,
+      "image": "pest/1692332350450.jpg",
+      "prediction": "pest",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 5,
+      "image": "phytophthora/1692332350385.jpg",
+      "prediction": "fungi",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 5,
+      "image": "virus/1692338650371.jpg",
+      "prediction": "virus",
+      "matches_saved_prediction": true
+    }
+  ]
+}

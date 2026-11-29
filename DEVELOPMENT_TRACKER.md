@@ -1,6 +1,6 @@
 # Potato Leaf Lab — Development Tracker
 
-Last updated: 26 November 2026 (Asia/Calcutta)
+Last updated: 29 November 2026 (Asia/Calcutta)
 
 ## Project scope
 
@@ -17,8 +17,10 @@ Develop a seven-category potato leaf image classifier. Compare five experiments 
 | 3. Environment and baseline | Complete | Saved InceptionV3 + SVM with validation results and verified CPU/GPU prediction |
 | 4. CNN and transfer-model development | Model definitions added; training pending | RegNetY-400MF, MobileNetV2 and both custom CNN experiments completed |
 | 5. Evaluation and model selection | Pending | Selected model evaluated on held-out test data |
-| 6. Application integration | Pending; design drafted | Upload-to-prediction workflow works in Streamlit |
+| 6. Application integration | Working local V1/V5 testing interface | Image upload, sample selection, predictions and CSV download verified; future models remain to be integrated |
 | 7. Final testing and submission | Pending | Tested demo, final report and presentation ready |
+
+The local Streamlit testing interface is implemented for V1 and V5. It includes a five-version validation comparison, live image upload, validation samples and prediction export. See [interface setup and verification](INTERFACE.md).
 
 ## 1. Research and scope
 
@@ -181,11 +183,15 @@ Milestone: a supported model-selection decision and final test report. Achieving
 
 Proposed application structure: browser interface → Python prediction service → saved classifier.
 
-- [ ] Build the Streamlit image-upload interface.
-- [ ] Implement image validation and clear invalid-upload feedback.
-- [ ] Load the selected model with its matching preprocessing and class labels.
-- [ ] Connect upload, preprocessing, inference and category-name display.
-- [ ] Verify that application predictions match direct model inference.
+- [x] Build the Streamlit image-upload interface.
+- [x] Implement image validation and clear invalid-upload feedback.
+- [x] Load available V1/V5 bundles with their matching preprocessing, class labels and artifact checks.
+- [x] Connect upload, preprocessing, inference and category-name display.
+- [x] Verify application inference against 14 recorded predictions across seven categories for V1 and V5.
+- [x] Add side-by-side model testing, CSV export and a five-version validation-results table.
+- [x] Check real browser uploads, invalid-file feedback, stale-result clearing and mobile layout; all 17 tests pass.
+- [ ] Integrate V2–V4 after model artifacts and their image-prediction adapters are available.
+- [ ] Connect future trained CNN/transfer models and the eventual final deployment model.
 
 Milestone: a user can upload a valid image and receive its predicted category through the complete application.
 
@@ -208,6 +214,7 @@ The original project folder is `C:/Users/Lenovo/.codex/visualizations/2026/10/26
 - [Phase II results](PHASE_II_RESULTS.md)
 - [Phase III baseline results](PHASE_III_RESULTS.md)
 - [V5 results and reproduction](V5.md)
+- [Local model-testing interface](INTERFACE.md)
 - [Baseline reproduction and image prediction](BASELINE.md)
 - [Dataset preparation and reproduction](DATASET.md)
 - [Fixed dataset manifest](reports/data-v1/manifest.csv)
@@ -232,3 +239,4 @@ Update this file after each development task with the date, completed checklist 
 | 24 November 2026 | Optimized Phase III baseline: Baseline-v2 (73.29% acc, 69.31% F1), Baseline-v3 (76.60% acc, 75.06% F1), and Champion Baseline-v4 (80.35% acc, 78.03% F1). Saved models and reports in runs/ and reports/ | Train custom CNN and transfer models |
 | 25 November 2026 | Reviewed and pulled teammates' optimization scripts, reports and PDFs. Recomputed v2–v4 metrics from submitted validation predictions and passed all 10 existing tests against the incoming revision. Recorded missing artifacts, cache provenance and inference/reproduction gaps | Obtain or regenerate optimized artifacts, reproduce image prediction and continue neural-network experiments |
 | 26 November 2026 | Implemented and trained v5 in the original checkout. Compared 31 candidates, selected ConvNeXt-Tiny + RBF SVM, measured 82.12% validation accuracy and 80.04% macro-F1, verified CPU/CUDA saved-image prediction and passed 13 tests | Train the custom CNN and planned transfer models, then compare deployment costs before final testing |
+| 29 November 2026 | Built the local Streamlit interface for V1/V5 live testing and V1–V5 validation comparison. Verified 14 recorded predictions, real browser upload/inference/export, invalid-input handling and mobile layout. All 17 tests pass | Train remaining neural models, integrate additional saved bundles and complete final evaluation |

@@ -9,6 +9,7 @@ Custom CNN, RegNetY-400MF, MobileNetV2 and frozen-feature SVM experiments for se
 Research and dataset preparation are complete. Earlier validation results were 68.87% accuracy / 63.36% macro-F1 for the locally trained v1 baseline, 73.29% / 69.31% for teammates' v2, 76.60% / 75.06% for v3, and 80.35% / 78.03% for v4. Teammates' metrics were verified against their submitted prediction files; reproducing their complete runs remains pending. Custom CNN and transfer-model training are next.
 
 - [Development tracker](DEVELOPMENT_TRACKER.md) covers milestones, completed work and pending tasks.
+- [Model-testing interface](INTERFACE.md) provides upload, validation samples, V1/V5 live comparison and CSV export.
 - [Baseline results](PHASE_III_RESULTS.md) records the actual validation metrics, environment and remaining work.
 - [V5 experiment](V5.md) records the latest locally trained model, feature-fusion comparison and deployment bundle.
 - [Baseline setup and commands](BASELINE.md) explains training, saved models and image prediction.
@@ -19,6 +20,16 @@ Research and dataset preparation are complete. Earlier validation results were 6
 - [Dataset setup and audit procedure](DATASET.md): source attribution, downloads, duplicate handling and reproducible partitions.
 - [Phase II results](PHASE_II_RESULTS.md): actual audit findings, split counts and remaining limits.
 - [Frozen image manifest](reports/data-v1/manifest.csv) and [machine-readable audit](reports/data-v1/audit.json).
+
+## Test models in the browser
+
+Double-click `run_app.bat`, or run the following command from this project folder.
+
+```powershell
+& ./.venv/Scripts/python.exe -m streamlit run app.py
+```
+
+Open http://127.0.0.1:8501 while the server is running. V1 and V5 support live predictions when their saved local bundles are present. All five versions have recorded validation results in the comparison tab. Application dependency installation and verification are documented in [INTERFACE.md](INTERFACE.md).
 
 ## Quick start
 
