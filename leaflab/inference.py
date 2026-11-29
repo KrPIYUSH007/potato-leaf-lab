@@ -1,5 +1,6 @@
 """Reusable, checked image inference for all five saved model versions."""
 import io
+import hashlib
 import json
 import threading
 from pathlib import Path
@@ -89,6 +90,20 @@ def validation_samples(root=PROJECT_ROOT):
     with manifest.open(newline='', encoding='utf-8') as stream:
         return [row for row in csv.DictReader(stream)
                 if row['split'] == 'val' and (Path(root)/'data/raw'/row['path']).is_file()]
+
+
+def validation_reference(content, root=PROJECT_ROOT):
+    """Recognize an unchanged validation image by bytes for displayed evaluation feedback."""
+    import csv
+    manifest = Path(root)/'reports/data-v1/manifest.csv'
+    if not manifest.exists():
+        return None
+    digest = hashlib.sha256(content).hexdigest()
+    with manifest.open(newline='', encoding='utf-8') as stream:
+        for row in csv.DictReader(stream):
+            if row['split'] == 'val' and row['file_sha256'] == digest:
+                return {'label': row['label'], 'path': row['path']}
+    return None
 
 
 class ImagePredictor:

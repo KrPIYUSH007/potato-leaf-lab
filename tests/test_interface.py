@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+import hashlib
 from pathlib import Path
 
 import pytest
@@ -23,6 +24,21 @@ def test_invalid_upload_is_rejected():
     data = io.BytesIO()
     image.save(data, format='PNG')
     assert inference.decode_image(data.getvalue()).mode == 'RGB'
+
+
+def test_validation_reference_requires_exact_bytes_and_excludes_test_images(tmp_path):
+    (tmp_path/'reports/data-v1').mkdir(parents=True)
+    with (tmp_path/'reports/data-v1/manifest.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=['path', 'label', 'split', 'file_sha256'])
+        writer.writeheader()
+        writer.writerows([
+            {'path': 'fungi/leaf.jpg', 'label': 'fungi', 'split': 'val',
+             'file_sha256': hashlib.sha256(b'validation-image').hexdigest()},
+            {'path': 'pest/leaf.jpg', 'label': 'pest', 'split': 'test',
+             'file_sha256': hashlib.sha256(b'test-image').hexdigest()}])
+    assert inference.validation_reference(b'validation-image', tmp_path)['label'] == 'fungi'
+    assert inference.validation_reference(b'changed-image', tmp_path) is None
+    assert inference.validation_reference(b'test-image', tmp_path) is None
 
 
 def test_validation_sample_picker_excludes_test_images(tmp_path):

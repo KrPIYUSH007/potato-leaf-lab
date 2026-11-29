@@ -27,6 +27,8 @@ To install the tested application dependencies into the existing Python 3.12 env
 
 The **Compare versions** tab shows all five versions' saved validation accuracy and macro-F1, with the source of each score. These are dataset-level validation scores. An uploaded photo receives a predicted category. Selecting three or more models displays their live predictions in a compact comparison table.
 
+For a selected validation sample or an uploaded file whose exact bytes match a validation image, the interface also displays its dataset label and marks each prediction Correct or Incorrect. CSV exports include that reference label and match result. Predictions continue to come from the saved models. For other uploaded photos, a reference label is unavailable.
+
 **Processing options** supports Auto, CPU and, when available, GPU. Auto selects CUDA when available. The first prediction can take longer while the model loads. Processing time includes loading when needed and is a demonstration measurement.
 
 ## Available models
@@ -43,7 +45,7 @@ Raw model files follow the existing local-only Git exclusions. Cloning the repos
 
 ## Verification
 
-- All 21 automated tests passed, covering the existing project, reconstructed feature fusion, class-order alignment, cascade priority, complete-bundle discovery, invalid images, validation-only sample selection and stale-result clearing.
+- All 22 automated tests passed, covering the existing project, reconstructed feature fusion, class-order alignment, cascade priority, complete-bundle discovery, invalid images, validation-only sample selection, byte-exact validation references and stale-result clearing.
 - The reusable predictor reproduced all 35 recorded predictions for one validation sample from every category across V1–V5, using CPU execution. See [the all-version sample check](reports/interface_all_versions_check.json).
 - V2, V3 and V4 each reproduced all 453 teammate-submitted validation predictions exactly after local reconstruction.
 - The V2–V4 CLI prediction commands passed CUDA checks. See [CLI verification](reports/interface_rebuild_cli_check.json).
@@ -53,3 +55,9 @@ Raw model files follow the existing local-only Git exclusions. Cloning the repos
 - Models are cached between predictions, checked against saved artifact hashes before loading and protected by per-model inference locks for shared application use.
 
 The UI is in `app.py`. Reusable image prediction and model discovery are in `leaflab/inference.py`. The existing training and command-line prediction entry points remain available.
+
+## Confirmed model error
+
+The validation image `fungi/20230712_114552.jpg` has dataset label Fungi. V1/V2 predict Fungi, while V3/V4/V5 predict Pest. Saved predictions, CPU inference and the browser reproduce this disagreement. V5 predicts Pest for 16 of the 111 Fungi validation images. See [the traced case](reports/diagnosis_20230712_114552.json).
+
+The saved/live consistency checks establish correct model integration. Classification accuracy is measured separately against dataset labels, and individual models still make errors. Further Fungi/Pest error analysis and a controlled training experiment remain project work.

@@ -155,6 +155,16 @@ The selected pipeline uses ConvNeXt-Tiny, StandardScaler, L2 normalization and a
 
 Historical teammate reports remain under `reports/baseline-v2` through `reports/baseline-v4`. Local reconstruction reports are saved separately under `reports/live-models/`. The 450-image test partition remains reserved.
 
+### Reported Fungi/Pest error — 29 November 2026
+
+- [x] Trace `fungi/20230712_114552.jpg` against the frozen dataset label, saved predictions and live inference. V1/V2 are correct; V3/V4/V5 misclassify it as Pest.
+- [x] Record the broader confusion count. V5 predicts Pest for 16 of the 111 Fungi validation images.
+- [x] Add dataset-label and Correct/Incorrect feedback for known validation photos, verified by exact file hash for uploads. Predictions retain the saved classifier outputs.
+- [x] Verify browser feedback and CSV output on the reported image. All 22 automated tests pass.
+- [ ] Analyse Fungi/Pest failures across the dataset and evaluate a controlled model-training improvement. The final test partition remains reserved.
+
+Saved/live prediction agreement verifies integration. It does not establish that a model's answer matches the dataset label on every photo. Diagnostic evidence is in [the traced case](reports/diagnosis_20230712_114552.json).
+
 ## 4. CNN and transfer-model development
 
 | Experiment | Current status |
@@ -255,3 +265,4 @@ Update this file after each development task with the date, completed checklist 
 | 26 November 2026 | Implemented and trained v5 in the original checkout. Compared 31 candidates, selected ConvNeXt-Tiny + RBF SVM, measured 82.12% validation accuracy and 80.04% macro-F1, verified CPU/CUDA saved-image prediction and passed 13 tests | Train the custom CNN and planned transfer models, then compare deployment costs before final testing |
 | 29 November 2026 | Built the local Streamlit interface for V1/V5 live testing and V1–V5 validation comparison. Verified 14 recorded predictions, real browser upload/inference/export, invalid-input handling and mobile layout. All 17 tests pass | Train remaining neural models, integrate additional saved bundles and complete final evaluation |
 | 29 November 2026 | Reconstructed V2–V4, each matching all 453 historical validation predictions. Enabled all five versions in the interface and CLI. Verified 35 CPU category samples, three CUDA CLI cases and a five-model browser/CSV comparison. All 21 tests pass | Train the remaining neural models and complete deployment comparison/final evaluation |
+| 29 November 2026 | Confirmed the reported Fungi/Pest misclassification and added visible validation-label correctness checks to the interface and CSV exports. Verified the exact photo in the browser and passed 22 tests | Investigate Fungi/Pest confusion in a controlled training experiment |

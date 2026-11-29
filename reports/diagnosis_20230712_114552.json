@@ -1,0 +1,50 @@
+{
+  "image": "fungi/20230712_114552.jpg",
+  "results": [
+    {
+      "version": 1,
+      "dataset_label": "fungi",
+      "saved_prediction": "fungi",
+      "live_prediction": "fungi",
+      "correct": true,
+      "fungi_predicted_as_pest": 20,
+      "fungi_images": 111
+    },
+    {
+      "version": 2,
+      "dataset_label": "fungi",
+      "saved_prediction": "fungi",
+      "live_prediction": "fungi",
+      "correct": true,
+      "fungi_predicted_as_pest": 17,
+      "fungi_images": 111
+    },
+    {
+      "version": 3,
+      "dataset_label": "fungi",
+      "saved_prediction": "pest",
+      "live_prediction": "pest",
+      "correct": false,
+      "fungi_predicted_as_pest": 17,
+      "fungi_images": 111
+    },
+    {
+      "version": 4,
+      "dataset_label": "fungi",
+      "saved_prediction": "pest",
+      "live_prediction": "pest",
+      "correct": false,
+      "fungi_predicted_as_pest": 14,
+      "fungi_images": 111
+    },
+    {
+      "version": 5,
+      "dataset_label": "fungi",
+      "saved_prediction": "pest",
+      "live_prediction": "pest",
+      "correct": false,
+      "fungi_predicted_as_pest": 16,
+      "fungi_images": 111
+    }
+  ]
+}

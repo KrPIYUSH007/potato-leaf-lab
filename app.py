@@ -11,7 +11,7 @@ import torch
 from PIL import UnidentifiedImageError
 
 from leaflab.inference import (PROJECT_ROOT, ImagePredictor, decode_image,
-                               model_catalog, validation_samples)
+                               model_catalog, validation_reference, validation_samples)
 
 st.set_page_config(page_title='Potato Leaf Lab', page_icon='🌿', layout='wide')
 st.markdown('''<style>
@@ -81,6 +81,9 @@ with test_tab:
             if image_bytes:
                 try:
                     image = decode_image(image_bytes)
+                    reference = validation_reference(image_bytes)
+                    if reference:
+                        sample_label = reference['label']
                     preview.image(image, caption=image_name, width='stretch')
                     if sample_label:
                         preview.caption(f'Validation sample · Dataset label: {sample_label.title()}')
@@ -129,9 +132,16 @@ with test_tab:
             if len(results) > 2:
                 st.divider()
                 st.subheader('Predictions')
-                st.dataframe(pd.DataFrame([{'Model': row['model'],
-                                            'Prediction': row['category'].title(),
-                                            'Time (s)': row['seconds']} for row in results]),
+                comparison = []
+                for row in results:
+                    item = {'Model': row['model'], 'Prediction': row['category'].title(),
+                            'Time (s)': row['seconds']}
+                    if sample_label:
+                        item['Dataset check'] = 'Correct' if row['category'] == sample_label else 'Incorrect'
+                    comparison.append(item)
+                if sample_label:
+                    st.write(f'Dataset label for this validation photo: **{sample_label.title()}**')
+                st.dataframe(pd.DataFrame(comparison),
                              hide_index=True, width='stretch',
                              column_config={'Time (s)': st.column_config.NumberColumn(format='%.2f')})
             else:
@@ -142,12 +152,19 @@ with test_tab:
                                 f'<div class="result-category">{result["category"].title()}</div>',
                                 unsafe_allow_html=True)
                     st.caption(f'Processing time · {result["seconds"]:.2f} seconds')
+                    if sample_label:
+                        if result['category'] == sample_label:
+                            st.success('Correct for this validation sample')
+                        else:
+                            st.warning(f'Incorrect for this validation sample. Dataset label: {sample_label.title()}.')
             if results:
                 st.caption('Processing time includes model loading when needed.')
                 output = io.StringIO()
                 writer = csv.writer(output)
-                writer.writerow(['image', 'model', 'predicted_category', 'processing_seconds'])
-                writer.writerows([image_name, row['model'], row['category'], f'{row["seconds"]:.4f}']
+                writer.writerow(['image', 'model', 'predicted_category', 'processing_seconds',
+                                 'dataset_label', 'matches_dataset_label'])
+                writer.writerows([image_name, row['model'], row['category'], f'{row["seconds"]:.4f}',
+                                  sample_label or '', row['category'] == sample_label if sample_label else '']
                                  for row in results)
                 st.download_button('Download predictions', output.getvalue(), 'leaf_predictions.csv',
                                    mime='text/csv', key='download_predictions')
