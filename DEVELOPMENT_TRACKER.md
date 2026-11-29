@@ -17,10 +17,10 @@ Develop a seven-category potato leaf image classifier. Compare five experiments 
 | 3. Environment and baseline | Complete | Saved InceptionV3 + SVM with validation results and verified CPU/GPU prediction |
 | 4. CNN and transfer-model development | Model definitions added; training pending | RegNetY-400MF, MobileNetV2 and both custom CNN experiments completed |
 | 5. Evaluation and model selection | Pending | Selected model evaluated on held-out test data |
-| 6. Application integration | Working local V1/V5 testing interface | Image upload, sample selection, predictions and CSV download verified; future models remain to be integrated |
+| 6. Application integration | Working local V1–V5 testing interface | All five bundles, image upload, sample selection, comparison and CSV export verified; future neural models remain to be integrated |
 | 7. Final testing and submission | Pending | Tested demo, final report and presentation ready |
 
-The local Streamlit testing interface is implemented for V1 and V5. It includes a five-version validation comparison, live image upload, validation samples and prediction export. See [interface setup and verification](INTERFACE.md).
+The local Streamlit testing interface runs V1–V5. V2–V4 were reconstructed locally and each reproduced all 453 historical validation predictions. The interface includes live image upload, validation samples, multi-model prediction comparison and CSV export. See [interface setup and verification](INTERFACE.md).
 
 ## 1. Research and scope
 
@@ -124,9 +124,9 @@ Reviewed and pulled commits `a011c6a` and `25d891c` into the original checkout. 
 
 Remaining integration and verification work
 
-- [ ] Obtain or regenerate the optimized model bundles and required feature arrays. Git did not supply `runs/baseline-v2`, `runs/baseline-v3` or `runs/baseline-v4`. The experimental scripts depend on named `.npy` caches, while this checkout currently has the original keyed `.npz` baseline caches. The tracked code does not provide the initial InceptionV3 TTA cache-generation step used by these scripts.
-- [ ] Add manifest, image-order, weight-preset and preprocessing checks to the exploratory cache workflow before reusing arrays. Importing `validate_manifest` in a script does not execute validation.
-- [ ] Add saved-model image prediction and reproduction checks for v2–v4. The existing `leaflab predict` command supports the original schema-v1 model bundle.
+- [x] Regenerate the optimized bundles and required features. Completed 29 November through the provenance-keyed V5 cache and `leaflab.rebuild`; complete V2–V4 bundles are saved locally.
+- [x] Apply manifest, image-order, weight-preset and preprocessing checks through the V5/reconstruction path. The original scratch scripts remain historical experiment records.
+- [x] Add saved-model image prediction and reproduction checks for V2–V4. All 453 historical predictions matched for each version, with CPU/CUDA and browser verification completed.
 - [ ] Treat the new scores as validation-tuned experimental results until final evaluation. Hundreds of candidate settings, ensemble weights and specialist thresholds were selected on the same validation partition. The v4 threshold sweep prioritizes accuracy, whereas the original comparison plan prioritizes macro-F1.
 - [ ] Review presentation explanations against measured evidence. The reported score gain does not establish a specific lesion-feature mechanism or complete independence of every plant/session. Source image decoding found zero corrupt images in the Phase II audit.
 
@@ -141,6 +141,19 @@ Remaining integration and verification work
 - [x] Publish v5 code, reports and the final tracker update to the existing GitHub repository.
 
 The selected pipeline uses ConvNeXt-Tiny, StandardScaler, L2 normalization and an unweighted RBF SVM with C=2 and gamma=scale. Accuracy is 82.12% and macro-F1 is 80.04%, adding eight correct validation predictions relative to v4's submitted results. The deployment bundle is approximately 112 MiB. Protocol, full results and commands are documented in [V5.md](V5.md). The 450-image test partition remains reserved.
+
+### V2–V4 live-interface integration — 29 November 2026
+
+- [x] Pull/check the latest `origin/main` before integration; the checkout was already current.
+- [x] Implement reconstruction from the recorded V2–V4 settings, using verified cached features and the fixed manifest.
+- [x] Add complete-bundle discovery, live-model score provenance and CLI/UI prediction routing for V2–V4.
+- [x] Rebuild V2 and reproduce all 453 historical validation predictions exactly.
+- [x] Pass all 21 tests, including feature-fusion, class-order, cascade-priority and rebuilt-bundle discovery checks.
+- [x] Finish fitting V3 and V4 and reproduce all 453 recorded validation predictions for each version.
+- [x] Verify saved-image prediction for 35 CPU category samples, V2–V4 CUDA CLI calls and all-five-model browser/CSV testing.
+- [x] Document reproduction and sync the completed integration to the existing GitHub repository.
+
+Historical teammate reports remain under `reports/baseline-v2` through `reports/baseline-v4`. Local reconstruction reports are saved separately under `reports/live-models/`. The 450-image test partition remains reserved.
 
 ## 4. CNN and transfer-model development
 
@@ -190,7 +203,7 @@ Proposed application structure: browser interface → Python prediction service 
 - [x] Verify application inference against 14 recorded predictions across seven categories for V1 and V5.
 - [x] Add side-by-side model testing, CSV export and a five-version validation-results table.
 - [x] Check real browser uploads, invalid-file feedback, stale-result clearing and mobile layout; all 17 tests pass.
-- [ ] Integrate V2–V4 after model artifacts and their image-prediction adapters are available.
+- [x] Integrate locally reconstructed V2–V4 bundles and their image-prediction adapters.
 - [ ] Connect future trained CNN/transfer models and the eventual final deployment model.
 
 Milestone: a user can upload a valid image and receive its predicted category through the complete application.
@@ -215,6 +228,7 @@ The original project folder is `C:/Users/Lenovo/.codex/visualizations/2026/10/26
 - [Phase III baseline results](PHASE_III_RESULTS.md)
 - [V5 results and reproduction](V5.md)
 - [Local model-testing interface](INTERFACE.md)
+- [V2–V4 reconstruction and verification](REBUILT_MODELS.md)
 - [Baseline reproduction and image prediction](BASELINE.md)
 - [Dataset preparation and reproduction](DATASET.md)
 - [Fixed dataset manifest](reports/data-v1/manifest.csv)
@@ -240,3 +254,4 @@ Update this file after each development task with the date, completed checklist 
 | 25 November 2026 | Reviewed and pulled teammates' optimization scripts, reports and PDFs. Recomputed v2–v4 metrics from submitted validation predictions and passed all 10 existing tests against the incoming revision. Recorded missing artifacts, cache provenance and inference/reproduction gaps | Obtain or regenerate optimized artifacts, reproduce image prediction and continue neural-network experiments |
 | 26 November 2026 | Implemented and trained v5 in the original checkout. Compared 31 candidates, selected ConvNeXt-Tiny + RBF SVM, measured 82.12% validation accuracy and 80.04% macro-F1, verified CPU/CUDA saved-image prediction and passed 13 tests | Train the custom CNN and planned transfer models, then compare deployment costs before final testing |
 | 29 November 2026 | Built the local Streamlit interface for V1/V5 live testing and V1–V5 validation comparison. Verified 14 recorded predictions, real browser upload/inference/export, invalid-input handling and mobile layout. All 17 tests pass | Train remaining neural models, integrate additional saved bundles and complete final evaluation |
+| 29 November 2026 | Reconstructed V2–V4, each matching all 453 historical validation predictions. Enabled all five versions in the interface and CLI. Verified 35 CPU category samples, three CUDA CLI cases and a five-model browser/CSV comparison. All 21 tests pass | Train the remaining neural models and complete deployment comparison/final evaluation |

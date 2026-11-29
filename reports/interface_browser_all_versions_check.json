@@ -1,0 +1,31 @@
+{
+  "model_count": 5,
+  "models": [
+    {
+      "version": "V5",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": "V1",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": "V2",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": "V3",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": "V4",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    }
+  ],
+  "csv_export_verified": true
+}

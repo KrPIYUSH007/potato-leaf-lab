@@ -51,7 +51,12 @@ def main():
             import json
             from pathlib import Path
             metadata = json.loads((Path(args.model) / 'metadata.json').read_text(encoding='utf-8'))
-            if metadata.get('schema_version') == 5:
+            if metadata.get('schema_version') in (2, 3, 4):
+                from .inference import ImagePredictor, decode_image
+                category = ImagePredictor(args.model, args.device).predict(decode_image(args.image))
+                print(json.dumps({'image': args.image, 'predicted_category': category,
+                                  'version': metadata['schema_version']}))
+            elif metadata.get('schema_version') == 5:
                 from .v5 import predict
                 predict(args.model, args.image, args.device)
             else:

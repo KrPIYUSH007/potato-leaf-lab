@@ -82,3 +82,11 @@ def test_model_comparison_and_stale_result_reset(monkeypatch, tmp_path):
     app.button(key='analyse').click().run()
     assert [row['category'] for row in app.session_state['predictions']] == ['fungi', 'healthy']
     assert not app.exception
+    for entry in catalog:
+        entry.update(ready=True, status='Ready to test')
+    app.run()
+    app.multiselect(key='selected_models').set_value([1, 2, 3, 4, 5]).run()
+    app.button(key='analyse').click().run()
+    assert len(app.session_state['predictions']) == 5
+    assert app.dataframe[0].value['Model'].tolist() == ['V1', 'V2', 'V3', 'V4', 'V5']
+    assert not app.exception

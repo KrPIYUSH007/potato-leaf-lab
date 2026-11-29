@@ -1,0 +1,23 @@
+{
+  "device": "cuda",
+  "checks": [
+    {
+      "version": 2,
+      "image": "bacteria/1692335403904.jpg",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 3,
+      "image": "bacteria/1692335403904.jpg",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    },
+    {
+      "version": 4,
+      "image": "bacteria/1692335403904.jpg",
+      "prediction": "bacteria",
+      "matches_saved_prediction": true
+    }
+  ]
+}

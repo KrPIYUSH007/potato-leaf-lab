@@ -1,4 +1,4 @@
-"""Reusable, checked image inference for the saved v1 and v5 model bundles."""
+"""Reusable, checked image inference for all five saved model versions."""
 import io
 import json
 import threading
@@ -11,6 +11,7 @@ from PIL import Image, ImageOps
 
 from .baseline import PREPROCESSING, WEIGHTS, configure_torch, feature_extractor, select_device
 from .download import CLASSES, sha256
+from .rebuild import BUNDLE_FORMAT, predict_features
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_NAMES = {
@@ -33,7 +34,8 @@ def model_catalog(root=PROJECT_ROOT):
     for version, name in MODEL_NAMES.items():
         path = Path(root) / 'runs' / f'baseline-v{version}'
         record = {'version': version, 'name': name, 'path': str(path),
-                  'ready': False, 'status': 'Model files needed', 'metrics': {}, 'signature': ''}
+                  'ready': False, 'status': 'Model files needed', 'metrics': {}, 'signature': '',
+                  'score_source': 'Local training' if version in (1, 5) else 'Teammate report'}
         report = Path(root) / 'reports' / f'baseline-v{version}' / 'metrics.json'
         try:
             record['metrics'] = json.loads(report.read_text(encoding='utf-8'))
@@ -43,9 +45,15 @@ def model_catalog(root=PROJECT_ROOT):
             metadata_path = path / 'metadata.json'
             metadata = json.loads(metadata_path.read_text(encoding='utf-8'))
             schema = metadata.get('schema_version')
+            if schema != version:
+                raise ValueError('Model version does not match its folder')
             if schema == 1:
                 filenames = ['feature_extractor.pt', 'svm.joblib']
-            elif schema == 5:
+            elif schema in (2, 3, 4, 5):
+                if schema != 5 and metadata.get('bundle_format') != BUNDLE_FORMAT:
+                    record['status'] = 'Prediction integration needed'
+                    catalog.append(record)
+                    continue
                 filenames = list(metadata['artifact_sha256'])
                 required = {'classifier.joblib', *[f'{name}.pt' for name in metadata['backbones']]}
                 if not required <= set(filenames):
@@ -60,6 +68,13 @@ def model_catalog(root=PROJECT_ROOT):
                      for name in filenames]
             record.update(ready=True, status='Ready to test',
                           signature=json.dumps([sha256(metadata_path), stats]))
+            if schema in (2, 3, 4):
+                live_report = Path(root)/'reports/live-models'/f'v{version}'/'metrics.json'
+                record['score_source'] = 'Local rebuild'
+                record['metrics'] = {'accuracy': metadata['validation_accuracy'],
+                                     'macro_f1': metadata['validation_macro_f1']}
+                if live_report.is_file():
+                    record['metrics'] = json.loads(live_report.read_text(encoding='utf-8'))
         except (OSError, ValueError, KeyError, TypeError):
             pass
         catalog.append(record)
@@ -91,7 +106,9 @@ class ImagePredictor:
                 raise ValueError('Unsupported preprocessing configuration')
             hashes = {'feature_extractor.pt': self.metadata['feature_extractor_sha256'],
                       'svm.joblib': self.metadata['svm_sha256']}
-        elif self.version == 5:
+        elif self.version in (2, 3, 4, 5):
+            if self.version != 5 and self.metadata.get('bundle_format') != BUNDLE_FORMAT:
+                raise ValueError('This bundle needs reconstruction for image prediction')
             hashes = self.metadata['artifact_sha256']
             required = {'classifier.joblib', *[f'{name}.pt' for name in self.metadata['backbones']]}
             if not required <= set(hashes):
@@ -129,7 +146,9 @@ class ImagePredictor:
                     batch = torch.stack([transform(image), transform(ImageOps.mirror(image))])
                     features[name] = extractor(batch.to(self.device)).mean(0, keepdim=True).cpu().numpy()
                 bundle = self.classifier
-                if bundle['mode'] == 'single':
+                if self.version in (2, 3, 4):
+                    prediction = predict_features(bundle, features)
+                elif bundle['mode'] == 'single':
                     member = bundle['members'][0]
                     prediction = member['model'].predict(v5.fuse(features, member['representation']))
                 else:

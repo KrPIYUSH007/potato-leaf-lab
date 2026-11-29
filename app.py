@@ -30,7 +30,7 @@ padding:.35rem .8rem;border-radius:999px;font-size:.9rem;}
 </style>''', unsafe_allow_html=True)
 
 
-@st.cache_resource(show_spinner=False, max_entries=4)
+@st.cache_resource(show_spinner=False, max_entries=5)
 def load_predictor(path, device, signature):
     return ImagePredictor(path, device)
 
@@ -126,13 +126,22 @@ with test_tab:
             for error in st.session_state.get('prediction_errors', []) if st.session_state.get('result_key') == result_key else []:
                 st.error(error)
             results = st.session_state.get('predictions', [])
-            for result in results:
+            if len(results) > 2:
                 st.divider()
-                st.markdown(f'**{result["model"]} prediction**')
-                st.markdown('<div class="result-label">Predicted category</div>'
-                            f'<div class="result-category">{result["category"].title()}</div>',
-                            unsafe_allow_html=True)
-                st.caption(f'Processing time · {result["seconds"]:.2f} seconds')
+                st.subheader('Predictions')
+                st.dataframe(pd.DataFrame([{'Model': row['model'],
+                                            'Prediction': row['category'].title(),
+                                            'Time (s)': row['seconds']} for row in results]),
+                             hide_index=True, width='stretch',
+                             column_config={'Time (s)': st.column_config.NumberColumn(format='%.2f')})
+            else:
+                for result in results:
+                    st.divider()
+                    st.markdown(f'**{result["model"]} prediction**')
+                    st.markdown('<div class="result-label">Predicted category</div>'
+                                f'<div class="result-category">{result["category"].title()}</div>',
+                                unsafe_allow_html=True)
+                    st.caption(f'Processing time · {result["seconds"]:.2f} seconds')
             if results:
                 st.caption('Processing time includes model loading when needed.')
                 output = io.StringIO()
@@ -142,7 +151,9 @@ with test_tab:
                                  for row in results)
                 st.download_button('Download predictions', output.getvalue(), 'leaf_predictions.csv',
                                    mime='text/csv', key='download_predictions')
-        st.caption('V2–V4 have recorded results. Their saved models need prediction integration before live testing.')
+        missing = [f'V{entry["version"]}' for entry in catalog if not entry['ready']]
+        if missing:
+            st.caption(f'Model files or prediction integration are needed for {", ".join(missing)}.')
 
 with comparison_tab:
     st.subheader('Five versions, one validation set')
@@ -153,8 +164,10 @@ with comparison_tab:
         records.append({'Version': f'V{model["version"]}', 'Model': model['name'],
                         'Accuracy (%)': 100*metrics['accuracy'] if 'accuracy' in metrics else None,
                         'Macro-F1 (%)': 100*metrics['macro_f1'] if 'macro_f1' in metrics else None,
-                        'Live testing': model['status']})
+                        'Live testing': model['status'],
+                        'Score source': model.get('score_source', 'Recorded validation')})
     st.dataframe(pd.DataFrame(records), hide_index=True, width='stretch',
                  column_config={'Accuracy (%)': st.column_config.NumberColumn(format='%.2f'),
                                 'Macro-F1 (%)': st.column_config.NumberColumn(format='%.2f')})
-    st.caption('V1 and V5 were trained locally. V2–V4 scores were verified from teammate-submitted predictions.')
+    st.caption('Local rebuild scores are shown when their runnable bundles are available. '
+               'Earlier teammate results are preserved in the project reports.')
