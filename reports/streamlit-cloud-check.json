@@ -1,0 +1,9 @@
+{
+  "fresh_bundle_download": true,
+  "version": 5,
+  "sample": "healthy/1692336758850.jpg",
+  "prediction": "healthy",
+  "original_prediction": "healthy",
+  "matches_original": true,
+  "seconds": 16.698512200033292
+}

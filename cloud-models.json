@@ -1,0 +1,472 @@
+{
+  "release": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/tag/inference-models-v1",
+  "models": {
+    "1": {
+      "metadata": {
+        "schema_version": 1,
+        "model": "frozen_inception_v3_plus_svm",
+        "created_at_utc": "2026-11-23T15:47:45.088494+00:00",
+        "manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
+        "seed": 42,
+        "training_images": 2112,
+        "validation_images": 453,
+        "test_images_used_for_fitting_or_selection": 0,
+        "preprocessing": {
+          "weights": "Inception_V3_Weights.IMAGENET1K_V1",
+          "exif_transpose": true,
+          "color": "RGB",
+          "resize_shorter_edge": 342,
+          "center_crop": 299,
+          "interpolation": "bilinear",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "inception_transform_input": true,
+          "feature_layer": "global_average_pool_before_fc",
+          "feature_dimensions": 2048
+        },
+        "class_order": [
+          "bacteria",
+          "fungi",
+          "healthy",
+          "nematode",
+          "pest",
+          "phytophthora",
+          "virus"
+        ],
+        "svm": {
+          "kernel": "rbf",
+          "C": 10.0,
+          "gamma": "scale",
+          "class_weight": null
+        },
+        "selection_rule": "highest validation macro-F1, then accuracy, then first candidate",
+        "candidate_count": 8,
+        "environment": {
+          "recorded_at_utc": "2026-11-23T15:44:31.322477+00:00",
+          "python": "3.12.14",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "packages": {
+            "torch": "2.9.1+cu128",
+            "torchvision": "0.24.1+cu128",
+            "numpy": "2.5.4",
+            "scikit-learn": "1.9.1",
+            "Pillow": "13.0.0",
+            "joblib": "1.6.0"
+          },
+          "cuda_available": true,
+          "torch_cuda_runtime": "12.8",
+          "cudnn_version": 91002,
+          "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "gpu_memory_bytes": 6441926656,
+          "cuda_matrix_multiply_passed": true
+        },
+        "feature_extractor_sha256": "f5ed8c811df76a6ad7cd8a0469581c7b299dd639a9f5150a6cd9c42458e75da8",
+        "svm_sha256": "cfc3ade9c76151b8e8712817565f4ab294824b28f649545a81b7821ff6be6ec8",
+        "complete_bundle_bytes_excluding_metadata": 105739860
+      },
+      "artifacts": {
+        "feature_extractor.pt": {
+          "sha256": "f5ed8c811df76a6ad7cd8a0469581c7b299dd639a9f5150a6cd9c42458e75da8",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/f5ed8c811df76a6ad7cd8a0469581c7b299dd639a9f5150a6cd9c42458e75da8.pt"
+        },
+        "svm.joblib": {
+          "sha256": "cfc3ade9c76151b8e8712817565f4ab294824b28f649545a81b7821ff6be6ec8",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/cfc3ade9c76151b8e8712817565f4ab294824b28f649545a81b7821ff6be6ec8.joblib"
+        }
+      }
+    },
+    "2": {
+      "metadata": {
+        "schema_version": 2,
+        "bundle_format": "reconstructed-svm-v1",
+        "created_at_utc": "2026-11-29T16:47:20.030621+00:00",
+        "seed": 42,
+        "class_order": [
+          "bacteria",
+          "fungi",
+          "healthy",
+          "nematode",
+          "pest",
+          "phytophthora",
+          "virus"
+        ],
+        "manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
+        "training_images": 2112,
+        "validation_images": 453,
+        "test_images_used": 0,
+        "tta": "original_and_horizontal_flip_mean",
+        "feature_names": [
+          "inception"
+        ],
+        "normalize_each": false,
+        "backbones": {
+          "inception": {
+            "weights": "Inception_V3_Weights.IMAGENET1K_V1",
+            "transform": "ImageClassification(\n    crop_size=[299]\n    resize_size=[342]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+          }
+        },
+        "artifact_sha256": {
+          "classifier.joblib": "75b5aba0c499f1061ae23f39e0444281f45f73dedc4b2cdd663b426d243a8849",
+          "inception.pt": "6fa97ba1a746fd6cb82a2ec8a2cbecb2d3e7eba667c745bdc4f0e7e6e3760d6d"
+        },
+        "validation_accuracy": 0.7328918322295805,
+        "validation_macro_f1": 0.693099594498998,
+        "historical_comparison": {
+          "images": 453,
+          "matching_predictions": 453,
+          "all_predictions_match": true,
+          "source": "reports/baseline-v2/validation_predictions.csv"
+        },
+        "environment": {
+          "recorded_at_utc": "2026-11-29T16:47:20.217925+00:00",
+          "python": "3.12.14",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "packages": {
+            "torch": "2.9.1+cu128",
+            "torchvision": "0.24.1+cu128",
+            "numpy": "2.5.4",
+            "scikit-learn": "1.9.1",
+            "Pillow": "13.0.0",
+            "joblib": "1.6.0"
+          },
+          "cuda_available": true,
+          "torch_cuda_runtime": "12.8",
+          "cudnn_version": 91002,
+          "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "gpu_memory_bytes": 6441926656,
+          "cuda_matrix_multiply_passed": true
+        },
+        "recipe": "Recorded settings from the teammate experiment; no new parameter search"
+      },
+      "artifacts": {
+        "classifier.joblib": {
+          "sha256": "75b5aba0c499f1061ae23f39e0444281f45f73dedc4b2cdd663b426d243a8849",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/75b5aba0c499f1061ae23f39e0444281f45f73dedc4b2cdd663b426d243a8849.joblib"
+        },
+        "inception.pt": {
+          "sha256": "6fa97ba1a746fd6cb82a2ec8a2cbecb2d3e7eba667c745bdc4f0e7e6e3760d6d",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/6fa97ba1a746fd6cb82a2ec8a2cbecb2d3e7eba667c745bdc4f0e7e6e3760d6d.pt"
+        }
+      }
+    },
+    "3": {
+      "metadata": {
+        "schema_version": 3,
+        "bundle_format": "reconstructed-svm-v1",
+        "created_at_utc": "2026-11-29T16:57:07.809370+00:00",
+        "seed": 42,
+        "class_order": [
+          "bacteria",
+          "fungi",
+          "healthy",
+          "nematode",
+          "pest",
+          "phytophthora",
+          "virus"
+        ],
+        "manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
+        "training_images": 2112,
+        "validation_images": 453,
+        "test_images_used": 0,
+        "tta": "original_and_horizontal_flip_mean",
+        "feature_names": [
+          "inception",
+          "resnet50"
+        ],
+        "normalize_each": true,
+        "backbones": {
+          "inception": {
+            "weights": "Inception_V3_Weights.IMAGENET1K_V1",
+            "transform": "ImageClassification(\n    crop_size=[299]\n    resize_size=[342]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+          },
+          "resnet50": {
+            "weights": "ResNet50_Weights.IMAGENET1K_V2",
+            "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+          }
+        },
+        "artifact_sha256": {
+          "classifier.joblib": "5ef74b5dca214539b28452fbbe9d4ae8b8ef5564ca1058dd541374d0fc84aa26",
+          "inception.pt": "6fa97ba1a746fd6cb82a2ec8a2cbecb2d3e7eba667c745bdc4f0e7e6e3760d6d",
+          "resnet50.pt": "8667448d50cd132551e6e0a7c85eb20e71396b9d1e5941def2c5dcf1dbee6fa5"
+        },
+        "validation_accuracy": 0.7660044150110376,
+        "validation_macro_f1": 0.7506292119020289,
+        "historical_comparison": {
+          "images": 453,
+          "matching_predictions": 453,
+          "all_predictions_match": true,
+          "source": "reports/baseline-v3/validation_predictions.csv"
+        },
+        "environment": {
+          "recorded_at_utc": "2026-11-29T16:57:08.408007+00:00",
+          "python": "3.12.14",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "packages": {
+            "torch": "2.9.1+cu128",
+            "torchvision": "0.24.1+cu128",
+            "numpy": "2.5.4",
+            "scikit-learn": "1.9.1",
+            "Pillow": "13.0.0",
+            "joblib": "1.6.0"
+          },
+          "cuda_available": true,
+          "torch_cuda_runtime": "12.8",
+          "cudnn_version": 91002,
+          "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "gpu_memory_bytes": 6441926656,
+          "cuda_matrix_multiply_passed": true
+        },
+        "recipe": "Recorded settings from the teammate experiment; no new parameter search"
+      },
+      "artifacts": {
+        "classifier.joblib": {
+          "sha256": "5ef74b5dca214539b28452fbbe9d4ae8b8ef5564ca1058dd541374d0fc84aa26",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/5ef74b5dca214539b28452fbbe9d4ae8b8ef5564ca1058dd541374d0fc84aa26.joblib"
+        },
+        "inception.pt": {
+          "sha256": "6fa97ba1a746fd6cb82a2ec8a2cbecb2d3e7eba667c745bdc4f0e7e6e3760d6d",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/6fa97ba1a746fd6cb82a2ec8a2cbecb2d3e7eba667c745bdc4f0e7e6e3760d6d.pt"
+        },
+        "resnet50.pt": {
+          "sha256": "8667448d50cd132551e6e0a7c85eb20e71396b9d1e5941def2c5dcf1dbee6fa5",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/8667448d50cd132551e6e0a7c85eb20e71396b9d1e5941def2c5dcf1dbee6fa5.pt"
+        }
+      }
+    },
+    "4": {
+      "metadata": {
+        "schema_version": 4,
+        "bundle_format": "reconstructed-svm-v1",
+        "created_at_utc": "2026-11-29T17:01:52.161280+00:00",
+        "seed": 42,
+        "class_order": [
+          "bacteria",
+          "fungi",
+          "healthy",
+          "nematode",
+          "pest",
+          "phytophthora",
+          "virus"
+        ],
+        "manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
+        "training_images": 2112,
+        "validation_images": 453,
+        "test_images_used": 0,
+        "tta": "original_and_horizontal_flip_mean",
+        "feature_names": [
+          "inception",
+          "resnet50",
+          "convnext"
+        ],
+        "normalize_each": true,
+        "backbones": {
+          "inception": {
+            "weights": "Inception_V3_Weights.IMAGENET1K_V1",
+            "transform": "ImageClassification(\n    crop_size=[299]\n    resize_size=[342]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+          },
+          "resnet50": {
+            "weights": "ResNet50_Weights.IMAGENET1K_V2",
+            "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+          },
+          "convnext": {
+            "weights": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+            "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[236]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+          }
+        },
+        "artifact_sha256": {
+          "classifier.joblib": "b16987477f845524f8b96dd5b446c4189d97aa4b2f83c5b2d68918e6eecc6f24",
+          "convnext.pt": "94be76d71ff32c49a6495606d9b97f7b2bf7515affd9b34f47a4a39afa9bf4dc",
+          "inception.pt": "6fa97ba1a746fd6cb82a2ec8a2cbecb2d3e7eba667c745bdc4f0e7e6e3760d6d",
+          "resnet50.pt": "8667448d50cd132551e6e0a7c85eb20e71396b9d1e5941def2c5dcf1dbee6fa5"
+        },
+        "validation_accuracy": 0.8035320088300221,
+        "validation_macro_f1": 0.7803065427496493,
+        "historical_comparison": {
+          "images": 453,
+          "matching_predictions": 453,
+          "all_predictions_match": true,
+          "source": "reports/baseline-v4/validation_predictions.csv"
+        },
+        "environment": {
+          "recorded_at_utc": "2026-11-29T17:01:52.996417+00:00",
+          "python": "3.12.14",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "packages": {
+            "torch": "2.9.1+cu128",
+            "torchvision": "0.24.1+cu128",
+            "numpy": "2.5.4",
+            "scikit-learn": "1.9.1",
+            "Pillow": "13.0.0",
+            "joblib": "1.6.0"
+          },
+          "cuda_available": true,
+          "torch_cuda_runtime": "12.8",
+          "cudnn_version": 91002,
+          "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "gpu_memory_bytes": 6441926656,
+          "cuda_matrix_multiply_passed": true
+        },
+        "recipe": "Recorded settings from the teammate experiment; no new parameter search"
+      },
+      "artifacts": {
+        "classifier.joblib": {
+          "sha256": "b16987477f845524f8b96dd5b446c4189d97aa4b2f83c5b2d68918e6eecc6f24",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/b16987477f845524f8b96dd5b446c4189d97aa4b2f83c5b2d68918e6eecc6f24.joblib"
+        },
+        "convnext.pt": {
+          "sha256": "94be76d71ff32c49a6495606d9b97f7b2bf7515affd9b34f47a4a39afa9bf4dc",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/94be76d71ff32c49a6495606d9b97f7b2bf7515affd9b34f47a4a39afa9bf4dc.pt"
+        },
+        "inception.pt": {
+          "sha256": "6fa97ba1a746fd6cb82a2ec8a2cbecb2d3e7eba667c745bdc4f0e7e6e3760d6d",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/6fa97ba1a746fd6cb82a2ec8a2cbecb2d3e7eba667c745bdc4f0e7e6e3760d6d.pt"
+        },
+        "resnet50.pt": {
+          "sha256": "8667448d50cd132551e6e0a7c85eb20e71396b9d1e5941def2c5dcf1dbee6fa5",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/8667448d50cd132551e6e0a7c85eb20e71396b9d1e5941def2c5dcf1dbee6fa5.pt"
+        }
+      }
+    },
+    "5": {
+      "metadata": {
+        "schema_version": 5,
+        "created_at_utc": "2026-11-26T06:14:16.564490+00:00",
+        "mode": "single",
+        "class_order": [
+          "bacteria",
+          "fungi",
+          "healthy",
+          "nematode",
+          "pest",
+          "phytophthora",
+          "virus"
+        ],
+        "manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
+        "training_images": 2112,
+        "validation_images": 453,
+        "test_images_used": 0,
+        "plan": {
+          "representations": {
+            "convnext": [
+              "convnext"
+            ],
+            "tri": [
+              "inception",
+              "resnet50",
+              "convnext"
+            ],
+            "quad": [
+              "inception",
+              "resnet50",
+              "convnext",
+              "efficientnet"
+            ]
+          },
+          "C": [
+            0.5,
+            2.0,
+            8.0
+          ],
+          "class_weight": [
+            null,
+            "balanced"
+          ],
+          "kernel": "rbf",
+          "gamma": "scale",
+          "vote_weights": [
+            [
+              0.3333333333333333,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            [
+              0.6,
+              0.2,
+              0.2
+            ],
+            [
+              0.2,
+              0.6,
+              0.2
+            ],
+            [
+              0.2,
+              0.2,
+              0.6
+            ]
+          ],
+          "specialist_thresholds": [
+            0.0,
+            0.1,
+            0.2
+          ],
+          "selection": "macro_f1_then_accuracy_then_first_candidate",
+          "test_images_used": 0
+        },
+        "environment": {
+          "recorded_at_utc": "2026-11-26T06:14:16.564490+00:00",
+          "python": "3.12.14",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "packages": {
+            "torch": "2.9.1+cu128",
+            "torchvision": "0.24.1+cu128",
+            "numpy": "2.5.4",
+            "scikit-learn": "1.9.1",
+            "Pillow": "13.0.0",
+            "joblib": "1.6.0"
+          },
+          "cuda_available": true,
+          "torch_cuda_runtime": "12.8",
+          "cudnn_version": 91002,
+          "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "gpu_memory_bytes": 6441926656,
+          "cuda_matrix_multiply_passed": true
+        },
+        "backbones": {
+          "convnext": {
+            "weights": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+            "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[236]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)"
+          }
+        },
+        "artifact_sha256": {
+          "classifier.joblib": "8a821afbd632dc5ea0829d48ea9ccd40811be46f099348d1e155a6d1b48ee7b9",
+          "convnext.pt": "94be76d71ff32c49a6495606d9b97f7b2bf7515affd9b34f47a4a39afa9bf4dc"
+        },
+        "validation_accuracy": 0.8211920529801324,
+        "validation_macro_f1": 0.8004307139242928,
+        "seed": 42,
+        "tta": "original_and_horizontal_flip_mean",
+        "selected_candidate": {
+          "kind": "single",
+          "representation": "convnext",
+          "parameters": {
+            "kernel": "rbf",
+            "C": 2.0,
+            "gamma": "scale",
+            "class_weight": null
+          },
+          "macro_f1": 0.8004307139242928,
+          "accuracy": 0.8211920529801324
+        }
+      },
+      "artifacts": {
+        "classifier.joblib": {
+          "sha256": "8a821afbd632dc5ea0829d48ea9ccd40811be46f099348d1e155a6d1b48ee7b9",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/8a821afbd632dc5ea0829d48ea9ccd40811be46f099348d1e155a6d1b48ee7b9.joblib"
+        },
+        "convnext.pt": {
+          "sha256": "94be76d71ff32c49a6495606d9b97f7b2bf7515affd9b34f47a4a39afa9bf4dc",
+          "url": "https://github.com/KrPIYUSH007/potato-leaf-lab/releases/download/inference-models-v1/94be76d71ff32c49a6495606d9b97f7b2bf7515affd9b34f47a4a39afa9bf4dc.pt"
+        }
+      }
+    }
+  }
+}

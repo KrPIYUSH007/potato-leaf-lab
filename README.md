@@ -74,3 +74,8 @@ This command downloads the ImageNet weights into `runs/torch-hub`, verifies a se
 For the forthcoming trainer, instantiate `TransferClassifier('regnet_y_400mf')` or `TransferClassifier('mobilenet_v2')`. The initial `head` stage trains the new output layer. Call `set_stage('fine_tune')` to enable RegNet's final backbone stage or MobileNet's final four feature blocks. Rebuild the optimizer with the currently trainable parameters when changing stages. Frozen batch-normalization statistics remain fixed when calling `train()`.
 
 The model definitions follow the [RegNetY-400MF documentation](https://docs.pytorch.org/vision/0.24/models/generated/torchvision.models.regnet_y_400mf.html) and [MobileNetV2 documentation](https://docs.pytorch.org/vision/0.24/models/generated/torchvision.models.mobilenet_v2.html).
+
+## Streamlit Cloud deployment
+
+Deploy `app.py` with Python 3.12. Saved V1–V5 models download from the project's
+GitHub release on first use. See [deployment details](STREAMLIT_CLOUD.md).

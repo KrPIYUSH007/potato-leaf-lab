@@ -12,6 +12,7 @@ from PIL import UnidentifiedImageError
 
 from leaflab.inference import (PROJECT_ROOT, ImagePredictor, decode_image,
                                model_catalog, validation_reference, validation_samples)
+from leaflab.cloud import ensure_model, published_models
 
 st.set_page_config(page_title='Potato Leaf Lab', page_icon='🌿', layout='wide')
 st.markdown('''<style>
@@ -30,12 +31,19 @@ padding:.35rem .8rem;border-radius:999px;font-size:.9rem;}
 </style>''', unsafe_allow_html=True)
 
 
-@st.cache_resource(show_spinner=False, max_entries=5)
-def load_predictor(path, device, signature):
+@st.cache_resource(show_spinner=False, max_entries=1)
+def load_predictor(path, device, signature, version):
+    if str(version) in published_models(PROJECT_ROOT):
+        ensure_model(PROJECT_ROOT, version)
     return ImagePredictor(path, device)
 
 
 catalog = model_catalog()
+published = published_models(PROJECT_ROOT)
+for model in catalog:
+    if not model['ready'] and str(model['version']) in published:
+        model.update(ready=True, status='Downloads on first use',
+                     signature=json.dumps(published[str(model['version'])]['artifacts'], sort_keys=True))
 by_version = {model['version']: model for model in catalog}
 available = [model['version'] for model in catalog if model['ready']]
 title, status = st.columns([4, 1], vertical_alignment='center')
@@ -44,7 +52,7 @@ with title:
     st.title('Test a leaf image')
     st.write('Upload a potato leaf photo or try a validation sample.')
 with status:
-    st.markdown(f'<span class="ready-pill">{len(available)} models ready</span>', unsafe_allow_html=True)
+    st.markdown(f'<span class="ready-pill">{len(available)} models available</span>', unsafe_allow_html=True)
 
 test_tab, comparison_tab = st.tabs(['Test models', 'Compare versions'])
 with test_tab:
@@ -94,6 +102,8 @@ with test_tab:
     with result_column:
         with st.container(border=True):
             st.subheader('Choose your models')
+            if published:
+                st.caption('Saved models download on first use. The first prediction can take longer.')
             selected = st.multiselect('Models to test', available,
                                       default=[5] if 5 in available else available[-1:],
                                       format_func=lambda v: f'V{v} · {by_version[v]["name"]}',
@@ -118,7 +128,7 @@ with test_tab:
                     with st.spinner(f'Running V{version}…'):
                         started = time.perf_counter()
                         try:
-                            predictor = load_predictor(entry['path'], device, entry['signature'])
+                            predictor = load_predictor(entry['path'], device, entry['signature'], version)
                             category = predictor.predict(image)
                             results.append({'model': f'V{version}', 'category': category,
                                             'seconds': time.perf_counter()-started})
