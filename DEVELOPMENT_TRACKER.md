@@ -1,6 +1,6 @@
 # Potato Leaf Lab — Development Tracker
 
-Last updated: 30 November 2026 (Asia/Calcutta)
+Last updated: 29 November 2026 (Asia/Calcutta)
 
 ## Project scope
 
@@ -239,7 +239,6 @@ The original project folder is `C:/Users/Lenovo/.codex/visualizations/2026/10/26
 - [V5 results and reproduction](V5.md)
 - [Local model-testing interface](INTERFACE.md)
 - [V2–V4 reconstruction and verification](REBUILT_MODELS.md)
-- [All-version run and test scripts](RUN_AND_TEST.md)
 - [Baseline reproduction and image prediction](BASELINE.md)
 - [Dataset preparation and reproduction](DATASET.md)
 - [Fixed dataset manifest](reports/data-v1/manifest.csv)
@@ -267,4 +266,3 @@ Update this file after each development task with the date, completed checklist 
 | 29 November 2026 | Built the local Streamlit interface for V1/V5 live testing and V1–V5 validation comparison. Verified 14 recorded predictions, real browser upload/inference/export, invalid-input handling and mobile layout. All 17 tests pass | Train remaining neural models, integrate additional saved bundles and complete final evaluation |
 | 29 November 2026 | Reconstructed V2–V4, each matching all 453 historical validation predictions. Enabled all five versions in the interface and CLI. Verified 35 CPU category samples, three CUDA CLI cases and a five-model browser/CSV comparison. All 21 tests pass | Train the remaining neural models and complete deployment comparison/final evaluation |
 | 29 November 2026 | Confirmed the reported Fungi/Pest misclassification and added visible validation-label correctness checks to the interface and CSV exports. Verified the exact photo in the browser and passed 22 tests | Investigate Fungi/Pest confusion in a controlled training experiment |
-| 30 November 2026 | Added Windows setup, model-runner, validation-verification and software-test launchers, plus a complete command guide. Tested all five versions on the known error photo, verified 35 saved/live predictions, checked a Windows path containing spaces and passed 27 tests | Continue controlled model improvement; scripts are ready for repeatable local testing |
