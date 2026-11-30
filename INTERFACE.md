@@ -45,7 +45,7 @@ Raw model files follow the existing local-only Git exclusions. Cloning the repos
 
 ## Verification
 
-- All 22 automated tests passed, covering the existing project, reconstructed feature fusion, class-order alignment, cascade priority, complete-bundle discovery, invalid images, validation-only sample selection, byte-exact validation references and stale-result clearing.
+- All 27 automated tests passed, covering the existing project, reconstructed feature fusion, class-order alignment, cascade priority, complete-bundle discovery, invalid images, validation-only sample selection, byte-exact validation references, stale-result clearing and the run/test scripts.
 - The reusable predictor reproduced all 35 recorded predictions for one validation sample from every category across V1–V5, using CPU execution. See [the all-version sample check](reports/interface_all_versions_check.json).
 - V2, V3 and V4 each reproduced all 453 teammate-submitted validation predictions exactly after local reconstruction.
 - The V2–V4 CLI prediction commands passed CUDA checks. See [CLI verification](reports/interface_rebuild_cli_check.json).
@@ -55,6 +55,8 @@ Raw model files follow the existing local-only Git exclusions. Cloning the repos
 - Models are cached between predictions, checked against saved artifact hashes before loading and protected by per-model inference locks for shared application use.
 
 The UI is in `app.py`. Reusable image prediction and model discovery are in `leaflab/inference.py`. The existing training and command-line prediction entry points remain available.
+
+Windows launchers and all per-version commands are listed in [RUN_AND_TEST.md](RUN_AND_TEST.md).
 
 ## Confirmed model error
 

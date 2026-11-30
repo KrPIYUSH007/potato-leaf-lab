@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-30",
+  "software_tests_passed": 27,
+  "prediction_versions": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "quick_verification_predictions": 35,
+  "saved_live_matches": 35,
+  "dataset_correct_on_selected_samples": 18,
+  "sample_scope": "one_validation_image_per_category_for_each_version",
+  "windows_path_with_spaces_verified": true,
+  "known_fungi_case": [
+    {
+      "version": 1,
+      "prediction": "fungi",
+      "dataset_label": "fungi",
+      "dataset_correct": true
+    },
+    {
+      "version": 2,
+      "prediction": "fungi",
+      "dataset_label": "fungi",
+      "dataset_correct": true
+    },
+    {
+      "version": 3,
+      "prediction": "pest",
+      "dataset_label": "fungi",
+      "dataset_correct": false
+    },
+    {
+      "version": 4,
+      "prediction": "pest",
+      "dataset_label": "fungi",
+      "dataset_correct": false
+    },
+    {
+      "version": 5,
+      "prediction": "pest",
+      "dataset_label": "fungi",
+      "dataset_correct": false
+    }
+  ]
+}

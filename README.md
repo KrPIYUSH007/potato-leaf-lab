@@ -9,6 +9,7 @@ Custom CNN, RegNetY-400MF, MobileNetV2 and frozen-feature SVM experiments for se
 Research and dataset preparation are complete. Earlier validation results were 68.87% accuracy / 63.36% macro-F1 for v1, 73.29% / 69.31% for v2, 76.60% / 75.06% for v3, and 80.35% / 78.03% for v4. V2–V4 have now been reconstructed locally, each matching all 453 teammate-submitted validation predictions. All five versions support live image prediction in the interface. Custom CNN and transfer-model training are next.
 
 - [Development tracker](DEVELOPMENT_TRACKER.md) covers milestones, completed work and pending tasks.
+- [Run and test all five versions](RUN_AND_TEST.md) lists the Windows launchers, image-prediction commands, validation verification and software tests.
 - [Model-testing interface](INTERFACE.md) provides upload, validation samples, V1–V5 live comparison and CSV export.
 - [V2–V4 reconstruction](REBUILT_MODELS.md) documents the completed bundles, recorded recipes and verification.
 - [Baseline results](PHASE_III_RESULTS.md) records the actual validation metrics, environment and remaining work.
