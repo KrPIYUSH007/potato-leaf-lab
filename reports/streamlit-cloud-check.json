@@ -5,5 +5,11 @@
   "prediction": "healthy",
   "original_prediction": "healthy",
   "matches_original": true,
-  "seconds": 16.698512200033292
+  "seconds": 16.698512200033292,
+  "live_deployment": {
+    "url": "https://potatoleafdetection.streamlit.app/",
+    "available_models": 5,
+    "upload_prediction": "Healthy",
+    "passed": true
+  }
 }
