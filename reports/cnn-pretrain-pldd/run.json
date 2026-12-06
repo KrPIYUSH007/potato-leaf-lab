@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "model": "custom_cnn_pretraining",
+  "variant": "standard",
+  "created_at_utc": "2026-12-06T08:49:17.150309+00:00",
+  "training_data": {
+    "source": "PLDD-UP: Potato Leaf Disease Dataset from Uttar Pradesh, India (Mendeley Data 3j4nfkvp2n, version 1, DOI 10.17632/3j4nfkvp2n.1), CC BY 4.0",
+    "external_audit": "reports\\external-pldd-up",
+    "cache_sha256": "1f0eeed7af9d8f32147f88cfc4e2ba90a60367988287a65e2d76387de6a4c452",
+    "training_images": 14503,
+    "holdout_images": 762
+  },
+  "project_images_used": 0,
+  "class_order": [
+    "early_blight",
+    "healthy",
+    "late_blight"
+  ],
+  "architecture": {
+    "filters": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "width_multiplier": 1.0,
+    "convs_per_block": 2,
+    "kernel": 3,
+    "batch_norm": true,
+    "activation": "ReLU",
+    "downsample": "maxpool2x2",
+    "head": "global_average_pool, dropout, linear",
+    "dropout": 0.35,
+    "parameters": 1173987
+  },
+  "preprocessing": {
+    "exif_transpose": true,
+    "color": "RGB",
+    "resize_shorter_edge": 256,
+    "center_crop_cache": 256,
+    "eval_center_crop": 224,
+    "interpolation": "bilinear",
+    "normalization": "training-image channel statistics",
+    "mean": [
+      0.48394624984320794,
+      0.5338343897306326,
+      0.3533487776993802
+    ],
+    "std": [
+      0.19849118986224618,
+      0.1851675052958562,
+      0.21693956258237243
+    ]
+  },
+  "evaluation": {
+    "tta": true,
+    "tta_views": [
+      "original",
+      "horizontal_flip",
+      "vertical_flip"
+    ]
+  },
+  "training_augmentation": {
+    "random_resized_crop": {
+      "size": 224,
+      "scale": [
+        0.6,
+        1.0
+      ],
+      "ratio": [
+        0.85,
+        1.18
+      ]
+    },
+    "horizontal_flip": 0.5,
+    "vertical_flip": 0.5,
+    "random_rotation_degrees": 15,
+    "color_jitter": {
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.2,
+      "hue": 0.02
+    },
+    "rand_augment": {
+      "num_ops": 2,
+      "magnitude": 9
+    },
+    "random_erasing": {
+      "p": 0.25,
+      "scale": [
+        0.02,
+        0.15
+      ],
+      "value": 0
+    }
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "learning_rate": 0.001,
+    "schedule": "cosine",
+    "warmup_epochs": 5,
+    "label_smoothing": 0.1,
+    "batch_size": 32,
+    "max_epochs": 30,
+    "early_stopping_patience": 30,
+    "seed": 42,
+    "loss": "cross-entropy",
+    "class_weights": null,
+    "initialized_from": null,
+    "epochs_run": 30,
+    "selected_epoch": 30,
+    "training_seconds": 5761.362820299997
+  },
+  "options": {
+    "loss_weighting": "none",
+    "optimizer": "adamw",
+    "weight_decay": 0.01,
+    "schedule": "cosine",
+    "warmup_epochs": 5,
+    "label_smoothing": 0.1,
+    "augmentation": "strong",
+    "tta": true,
+    "width": 1.0
+  },
+  "selection_rule": "highest validation macro-F1, then accuracy, then earliest epoch",
+  "environment": {
+    "recorded_at_utc": "2026-12-06T08:49:17.091009+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "torchvision": "0.24.1+cu128",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "Pillow": "13.0.0",
+      "joblib": "1.6.0"
+    },
+    "cuda_available": true,
+    "torch_cuda_runtime": "12.8",
+    "cudnn_version": 91002,
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "gpu_memory_bytes": 4294443008,
+    "cuda_matrix_multiply_passed": true
+  },
+  "model_sha256": "7d0bf984b29d1b6827da47229989644f3d017cd1f79799aa1e58fc7d683cbf36",
+  "model_bytes": 4717213
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "model": "custom_cnn_from_scratch",
+  "variant": "sqrt-weighted",
+  "created_at_utc": "2026-12-06T07:10:23.451630+00:00",
+  "manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
+  "training_images": 2112,
+  "validation_images": 453,
+  "test_images_used_for_fitting_or_selection": 0,
+  "class_order": [
+    "bacteria",
+    "fungi",
+    "healthy",
+    "nematode",
+    "pest",
+    "phytophthora",
+    "virus"
+  ],
+  "architecture": {
+    "filters": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "width_multiplier": 1.0,
+    "convs_per_block": 2,
+    "kernel": 3,
+    "batch_norm": true,
+    "activation": "ReLU",
+    "downsample": "maxpool2x2",
+    "head": "global_average_pool, dropout, linear",
+    "dropout": 0.35,
+    "parameters": 1175015
+  },
+  "preprocessing": {
+    "exif_transpose": true,
+    "color": "RGB",
+    "resize_shorter_edge": 256,
+    "center_crop_cache": 256,
+    "eval_center_crop": 224,
+    "interpolation": "bilinear",
+    "normalization": "training-image channel statistics",
+    "mean": [
+      0.4857562442231019,
+      0.5456811558399894,
+      0.39752066748806625
+    ],
+    "std": [
+      0.20833783833699965,
+      0.1912989194709554,
+      0.22916450265935842
+    ]
+  },
+  "evaluation": {
+    "tta": true,
+    "tta_views": [
+      "original",
+      "horizontal_flip",
+      "vertical_flip"
+    ]
+  },
+  "training_augmentation": {
+    "random_resized_crop": {
+      "size": 224,
+      "scale": [
+        0.6,
+        1.0
+      ],
+      "ratio": [
+        0.85,
+        1.18
+      ]
+    },
+    "horizontal_flip": 0.5,
+    "vertical_flip": 0.5,
+    "random_rotation_degrees": 15,
+    "color_jitter": {
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.2,
+      "hue": 0.02
+    },
+    "rand_augment": {
+      "num_ops": 2,
+      "magnitude": 9
+    },
+    "random_erasing": {
+      "p": 0.25,
+      "scale": [
+        0.02,
+        0.15
+      ],
+      "value": 0
+    }
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "learning_rate": 0.001,
+    "schedule": "cosine",
+    "warmup_epochs": 5,
+    "label_smoothing": 0.1,
+    "batch_size": 32,
+    "max_epochs": 100,
+    "early_stopping_patience": 30,
+    "seed": 42,
+    "loss": "square-root class-weighted cross-entropy",
+    "class_weights": {
+      "bacteria": 0.8663331270217896,
+      "fungi": 0.7617216110229492,
+      "healthy": 1.4732978343963623,
+      "nematode": 2.5610556602478027,
+      "pest": 0.8485763669013977,
+      "phytophthora": 1.1737507581710815,
+      "virus": 0.9067026972770691
+    },
+    "initialized_from": null,
+    "epochs_run": 100,
+    "selected_epoch": 72,
+    "training_seconds": 3037.496507399992
+  },
+  "options": {
+    "loss_weighting": "sqrt",
+    "optimizer": "adamw",
+    "weight_decay": 0.01,
+    "schedule": "cosine",
+    "warmup_epochs": 5,
+    "label_smoothing": 0.1,
+    "augmentation": "strong",
+    "tta": true,
+    "width": 1.0
+  },
+  "selection_rule": "highest validation macro-F1, then accuracy, then earliest epoch",
+  "environment": {
+    "recorded_at_utc": "2026-12-06T06:19:37.279921+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "torchvision": "0.24.1+cu128",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "Pillow": "13.0.0",
+      "joblib": "1.6.0"
+    },
+    "cuda_available": true,
+    "torch_cuda_runtime": "12.8",
+    "cudnn_version": 91002,
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "gpu_memory_bytes": 4294443008,
+    "cuda_matrix_multiply_passed": true
+  },
+  "model_sha256": "e8dac46664779d7fa443fb418542476207d6026a51418f1865ccba457a99814d",
+  "model_bytes": 4721309
+}

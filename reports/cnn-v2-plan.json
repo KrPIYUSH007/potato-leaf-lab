@@ -1,0 +1,22 @@
+{
+  "title": "Custom CNN optimisation plan (v2), declared before any v2 training run",
+  "declared_on": "2026-12-06",
+  "approved_by": "Team approval relayed by Niketh P on 2026-12-06",
+  "data": "Unchanged frozen manifest reports/data-v1/manifest.csv: 2,112 train / 453 validation / 450 test. Test images are not loaded until the single final evaluation.",
+  "shared_settings": {
+    "epochs": 100, "patience": 30, "batch_size": 32, "learning_rate": 0.001,
+    "optimizer": "adamw", "weight_decay": 0.01, "schedule": "cosine", "warmup_epochs": 5,
+    "label_smoothing": 0.1, "augmentation": "strong (basic + RandAugment 2x9 + random erasing p=0.25)",
+    "tta": "original + horizontal + vertical flip", "width": 1.0, "dropout": 0.35, "seed": 42
+  },
+  "experiments": {
+    "E1 cnn-opt-v2": "shared settings, standard (unweighted) loss",
+    "E2 cnn-optsqrt-v2": "shared settings, square-root class-weighted loss",
+    "P pretrain": "shared settings except 30 epochs and patience 30, trained on the audited PLDD-UP images (3 classes) after removing exact and near (dHash <= 4, also mirrored) matches to all 3,015 project images",
+    "E3 cnn-pre-v2": "the loss of the better of E1/E2, initialised from P's feature layers"
+  },
+  "selection": "Pick the single configuration with the highest validation macro-F1 (then accuracy) among E1, E2 and E3, and C1 as reference. Train that configuration again with seeds 7 and 21.",
+  "final_model": "Equal-weight probability average of the three seeds (42, 7, 21) of the selected configuration. If no v2 configuration beats C1 on validation macro-F1, the final CNN is C1 with seeds 7 and 21 added the same way.",
+  "test_evaluation": "Exactly one evaluation of the final model on the 450 test images with leaflab cnn-evaluate --split test --confirm-final-test. No changes after seeing test results.",
+  "known_limits": "Validation chooses the configuration and the checkpoint, so validation scores are optimistic. The SVM versions (v1 to v5) also used validation for selection; their test scores have not been measured."
+}

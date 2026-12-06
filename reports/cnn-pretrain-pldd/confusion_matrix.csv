@@ -1,0 +1,4 @@
+true / predicted,early_blight,healthy,late_blight
+early_blight,220,3,14
+healthy,3,219,0
+late_blight,14,3,286

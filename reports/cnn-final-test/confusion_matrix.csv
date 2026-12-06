@@ -1,0 +1,8 @@
+true / predicted,bacteria,fungi,healthy,nematode,pest,phytophthora,virus
+bacteria,80,1,0,0,2,0,2
+fungi,0,93,0,1,9,3,3
+healthy,0,0,24,1,1,0,3
+nematode,4,1,0,7,0,0,0
+pest,3,8,4,1,74,1,4
+phytophthora,0,6,1,0,3,33,0
+virus,2,1,1,0,2,0,71

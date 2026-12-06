@@ -1,0 +1,181 @@
+{
+  "created_at_utc": "2026-12-06T05:42:30.938034+00:00",
+  "source": "PLDD-UP: Potato Leaf Disease Dataset from Uttar Pradesh, India (Mendeley Data 3j4nfkvp2n, version 1, DOI 10.17632/3j4nfkvp2n.1), CC BY 4.0",
+  "use": "CNN pretraining only; never used for validation, testing or model selection on project data",
+  "archives": [
+    {
+      "name": "EB.zip",
+      "sha256": "cffd37bbb79e75c0e23c1486f88f0a7c873b3fe67f643c41db3abd794bdc01e5",
+      "bytes": 2766326616
+    },
+    {
+      "name": "Healthy.zip",
+      "sha256": "2b7e4107d7ba03c0ef9636831aa4de7d333435df238f667f562e27b1e46e59e2",
+      "bytes": 3683027938
+    },
+    {
+      "name": "LB.zip",
+      "sha256": "f4d31182b5d2f147c256e1c73838eac9b17592b89ed2b1ae394f58863e74a447",
+      "bytes": 2323338293
+    }
+  ],
+  "project_manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
+  "project_images_compared": 3015,
+  "dhash_threshold": 4,
+  "mirrored_dhash_checked": true,
+  "images_found": 15519,
+  "status_counts": {
+    "kept": 15265,
+    "excluded_external_duplicate": 254
+  },
+  "kept_per_class": {
+    "early_blight": 4748,
+    "healthy": 4448,
+    "late_blight": 6069
+  },
+  "nearest_project_distance_histogram": {
+    "7": 4,
+    "8": 9,
+    "9": 22,
+    "10": 74,
+    "11": 211,
+    "12": 545
+  },
+  "closest_pairs": [
+    {
+      "external": "LB.zip:LB/late-blight (3803).jpg",
+      "project": "bacteria/IMG_1209.JPG",
+      "distance": 7
+    },
+    {
+      "external": "LB.zip:LB/late-blight (4260).jpg",
+      "project": "bacteria/IMG_1209.JPG",
+      "distance": 7
+    },
+    {
+      "external": "LB.zip:LB/late-blight (5787).jpg",
+      "project": "bacteria/IMG_1257.JPG",
+      "distance": 7
+    },
+    {
+      "external": "LB.zip:LB/late-blight (5948).jpg",
+      "project": "bacteria/IMG_1257.JPG",
+      "distance": 7
+    },
+    {
+      "external": "EB.zip:EB/early-blight (1814).jpg",
+      "project": "bacteria/IMG_1257.JPG",
+      "distance": 8
+    },
+    {
+      "external": "EB.zip:EB/early-blight (2335).jpg",
+      "project": "bacteria/IMG_1257.JPG",
+      "distance": 8
+    },
+    {
+      "external": "LB.zip:LB/late-blight (3583).jpg",
+      "project": "bacteria/IMG_1213.JPG",
+      "distance": 8
+    },
+    {
+      "external": "LB.zip:LB/late-blight (3756).jpg",
+      "project": "bacteria/20230815_111544.jpg",
+      "distance": 8
+    },
+    {
+      "external": "LB.zip:LB/late-blight (3892).jpg",
+      "project": "bacteria/IMG_1213.JPG",
+      "distance": 8
+    },
+    {
+      "external": "LB.zip:LB/late-blight (4175).jpg",
+      "project": "fungi/20230802_112919532.jpg",
+      "distance": 8
+    },
+    {
+      "external": "LB.zip:LB/late-blight (481).jpg",
+      "project": "fungi/IMG_0274.JPG",
+      "distance": 8
+    },
+    {
+      "external": "LB.zip:LB/late-blight (482).jpg",
+      "project": "fungi/IMG_0274.JPG",
+      "distance": 8
+    },
+    {
+      "external": "LB.zip:LB/late-blight (5644).jpg",
+      "project": "bacteria/20230815_111544.jpg",
+      "distance": 8
+    },
+    {
+      "external": "EB.zip:EB/early-blight (1778).jpg",
+      "project": "bacteria/IMG_1257.JPG",
+      "distance": 9
+    },
+    {
+      "external": "EB.zip:EB/early-blight (2077).jpg",
+      "project": "pest/IMG_20230815_122949~2.jpg",
+      "distance": 9
+    },
+    {
+      "external": "EB.zip:EB/early-blight (2877).jpg",
+      "project": "pest/IMG_20230815_122949~2.jpg",
+      "distance": 9
+    },
+    {
+      "external": "EB.zip:EB/early-blight (353).jpg",
+      "project": "bacteria/IMG_1257.JPG",
+      "distance": 9
+    },
+    {
+      "external": "Healthy.zip:Healthy/healthy-leaf (1330).jpg",
+      "project": "bacteria/IMG_1209.JPG",
+      "distance": 9
+    },
+    {
+      "external": "Healthy.zip:Healthy/healthy-leaf (1331).jpg",
+      "project": "bacteria/IMG_1209.JPG",
+      "distance": 9
+    },
+    {
+      "external": "Healthy.zip:Healthy/healthy-leaf (2044).jpg",
+      "project": "fungi/IMG_0280.JPG",
+      "distance": 9
+    },
+    {
+      "external": "Healthy.zip:Healthy/healthy-leaf (2045).jpg",
+      "project": "fungi/IMG_0280.JPG",
+      "distance": 9
+    },
+    {
+      "external": "Healthy.zip:Healthy/healthy-leaf (3359).jpg",
+      "project": "bacteria/IMG_1209.JPG",
+      "distance": 9
+    },
+    {
+      "external": "Healthy.zip:Healthy/healthy-leaf (3360).jpg",
+      "project": "bacteria/IMG_1209.JPG",
+      "distance": 9
+    },
+    {
+      "external": "Healthy.zip:Healthy/healthy-leaf (4037).jpg",
+      "project": "fungi/IMG_0280.JPG",
+      "distance": 9
+    },
+    {
+      "external": "Healthy.zip:Healthy/healthy-leaf (4038).jpg",
+      "project": "fungi/IMG_0280.JPG",
+      "distance": 9
+    }
+  ],
+  "cache": {
+    "path": "runs\\external-cache\\pldd-up\\images.npy",
+    "shape": [
+      15265,
+      3,
+      256,
+      256
+    ],
+    "sha256": "1f0eeed7af9d8f32147f88cfc4e2ba90a60367988287a65e2d76387de6a4c452"
+  }
+}

@@ -1,6 +1,6 @@
 # Phase IV — Custom CNN results
 
-Completed on 24 November 2026.
+Completed on 24 November 2026. The optimised successor and the final test result are in [Phase IV v2 results](PHASE_IV_V2_RESULTS.md).
 
 ## Outcome
 
@@ -72,4 +72,4 @@ Model bundles `runs/cnn-standard-v1/` and `runs/cnn-weighted-v1/` (each `model.p
 
 Use `--limit N` (N images per category) and `--epochs` for quick smoke tests.
 
-**Next phase:** agree with the team whether to run a longer-training or multi-seed variant, then lock the selected model, measure CPU latency and storage, and evaluate once on the 450 test images.
+**Update, 6 December 2026:** the optimised CNN (longer training, AdamW, cosine schedule, label smoothing, stronger augmentation, test-time augmentation and pretraining on the external PLDD-UP dataset) reached 88.52% validation accuracy and 84.52% macro-F1 as a three-seed ensemble. Evaluated once on the 450 test images, it scored **84.89% accuracy and 81.81% macro-F1**. See [Phase IV v2 results](PHASE_IV_V2_RESULTS.md).

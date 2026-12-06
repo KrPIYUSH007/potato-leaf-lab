@@ -8,15 +8,15 @@ Develop a seven-category potato leaf image classifier. Compare five experiments 
 
 ## Current position
 
-**Dataset preparation, the SVM experiments (v1–v5) and both custom CNN variants are complete. RegNetY-400MF and MobileNetV2 were dropped by team decision on 26 November. CNN optimization, then evaluation and model selection, are next.** On the 453 validation images, v5 (ConvNeXt-Tiny features + RBF SVM) achieved **82.12% accuracy** and **80.04% macro-F1**, V4 recorded 80.35% and 78.03%, and the standard-loss custom CNN C1 achieved **79.03%** and **73.02%**, against the original baseline's 68.87% and 63.36%. The class-weighted CNN C2 achieved 62.69% and 61.26%. The SVM versions were selected across many settings on the same validation partition. The 450-image test partition remains reserved. Formal guide acceptance remains unconfirmed.
+**Dataset preparation, the SVM experiments (v1–v5) and the custom CNN, including its optimised v2, are complete. RegNetY-400MF and MobileNetV2 were dropped by team decision on 26 November. On 6 December the optimised CNN ensemble was locked and evaluated once on the test partition: 84.89% accuracy and 81.81% macro-F1. Test evaluation of the SVM versions and the final deployment choice are next.** On the 453 validation images, v5 (ConvNeXt-Tiny features + RBF SVM) achieved **82.12% accuracy** and **80.04% macro-F1**, V4 recorded 80.35% and 78.03%, and the standard-loss custom CNN C1 achieved **79.03%** and **73.02%**, against the original baseline's 68.87% and 63.36%. The class-weighted CNN C2 achieved 62.69% and 61.26%. The optimised CNN (pretrained on the external PLDD-UP dataset, three-seed ensemble) reached 88.52% and 84.52% on validation. The SVM versions were selected across many settings on the same validation partition and have not been evaluated on the 450 test images. Formal guide acceptance remains unconfirmed.
 
 | Phase | Status | Completion milestone |
 |---|---|---|
 | 1. Research and scope | Materials prepared; guide acceptance pending confirmation | Scope, literature survey and design accepted |
 | 2. Dataset preparation | Complete, with documented audit limitations | Audited dataset and fixed partitions ready |
 | 3. Environment and baseline | Complete | Saved InceptionV3 + SVM with validation results and verified CPU/GPU prediction |
-| 4. CNN development | Complete: custom CNN C1 and C2 trained; RegNetY-400MF and MobileNetV2 dropped by team decision (26 November) | Both custom CNN experiments completed |
-| 5. Evaluation and model selection | Pending | Selected model evaluated on held-out test data |
+| 4. CNN development | Complete: C1 and C2 trained (24 November); optimised v2 with PLDD-UP pretraining trained and locked (6 December); RegNetY-400MF and MobileNetV2 dropped by team decision (26 November) | Both custom CNN experiments completed |
+| 5. Evaluation and model selection | In progress: CNN ensemble evaluated once on test (84.89% / 81.81% macro-F1); SVM test evaluation and deployment choice pending | Selected model evaluated on held-out test data |
 | 6. Application integration | Working local V1–V5 testing interface | All five bundles, image upload, sample selection, comparison and CSV export verified; future neural models remain to be integrated |
 | 7. Final testing and submission | Pending | Tested demo, final report and presentation ready |
 
@@ -174,6 +174,7 @@ Saved/live prediction agreement verifies integration. It does not establish that
 | MobileNetV2 | Dropped by team decision, 26 November (definition remains in `leaflab/models.py`) |
 | Custom CNN with standard loss (C1) | Complete; 79.03% validation accuracy and 73.02% macro-F1 |
 | Custom CNN with class-weighted loss (C2) | Complete; 62.69% validation accuracy and 61.26% macro-F1 |
+| Optimised CNN v2 (E1 standard, E2 square-root weights, E3 PLDD-UP pretrained) | Complete; E3 selected. Three-seed ensemble: 88.52% / 84.52% validation, **84.89% / 81.81% test** |
 
 - [x] Add RegNetY-400MF and MobileNetV2 definitions with seven-category output layers.
 - [x] Define separate head-training and final-backbone fine-tuning stages, preserving frozen batch-normalization statistics.
@@ -192,16 +193,22 @@ Milestone: all four neural-network experiments have reproducible training runs a
 
 Custom CNN experiments completed on 24 November 2026 on an RTX 3050 Ti (4 GB). C1 selected epoch 49: accuracy 79.03%, macro-F1 73.02%. C2 selected epoch 44: accuracy 62.69%, macro-F1 61.26%; nematode recall rose to 8/9 but pest recall fell to 28.7%. Both models peaked near the 50-epoch limit. Fourteen tests passed. Training curves are recorded per epoch in `history.csv`. See [Phase IV results](PHASE_IV_RESULTS.md).
 
-Open decisions: whether to run longer-training or additional-seed variants before locking the model.
+- [x] Declare the v2 plan, selection rule and single test evaluation before training ([plan](reports/cnn-v2-plan.json)).
+- [x] Add AdamW, warm-up + cosine schedule, label smoothing, RandAugment + random erasing, test-time augmentation, square-root class weights, pretrained initialisation and ensembles, with 12 new tests.
+- [x] Audit the external PLDD-UP dataset against all 3,015 project images (0 matches) and pretrain the CNN on 15,265 PLDD-UP images.
+- [x] Train E1, E2 and E3, select E3 on validation macro-F1, train seeds 7 and 21, and lock the three-seed ensemble ([selection](reports/cnn-final-selection.json)).
+
+Optimised CNN completed on 6 December 2026: E1 85.65% / 82.07%, E2 83.00% / 80.04%, E3 87.64% / 83.84% on validation; the E3 ensemble scored 88.52% / 84.52% on validation and 84.89% / 81.81% on test. See [Phase IV v2 results](PHASE_IV_V2_RESULTS.md).
 
 ## 5. Evaluation and model selection
 
 - [ ] Compare all methods on the shared validation partition.
 - [ ] Compare macro-F1, accuracy, per-category recall, complete-model storage and batch-1 CPU latency.
 - [ ] Choose the deployment model and record the selection rationale.
-- [ ] Lock model settings before final test evaluation.
-- [ ] Evaluate the selected model on the 450 held-out test images.
-- [ ] Produce the confusion matrix, per-category results and error analysis.
+- [x] Lock model settings before final test evaluation (custom CNN ensemble, 6 December).
+- [x] Evaluate the locked custom CNN ensemble on the 450 held-out test images: 84.89% accuracy, 81.81% macro-F1.
+- [ ] Evaluate the locked SVM versions (at least v5) once on the same test images.
+- [x] Produce the confusion matrix, per-category results and error analysis for the CNN ([test report](reports/cnn-final-test/metrics.json)).
 - [ ] Document protocol differences when discussing the primary paper's 62.6% potato result.
 
 Milestone: a supported model-selection decision and final test report. Achieving a particular accuracy remains an experimental outcome.
@@ -276,3 +283,4 @@ Update this file after each development task with the date, completed checklist 
 | 30 November 2026 | Published the exact saved V1–V5 inference bundles as GitHub release assets and added verified downloads on first use for Streamlit Cloud. A fresh unauthenticated V5 download matched the original CPU prediction; all 25 tests pass. Verified the live site lists five available models and returns Healthy for an uploaded healthy validation leaf | Continue controlled model improvements and final evaluation |
 | 26 November 2026 | Team decided not to train RegNetY-400MF and MobileNetV2; Phase 4 consists of the two custom CNN variants. `leaflab/models.py` remains in the repository | Optimize the custom CNN |
 | 6 December 2026 | Merged the latest `main` (v5, V2–V4 reconstruction, Streamlit interface and cloud deployment) with the local custom CNN work on branch `cnn-training` | Implement CNN optimizations and seek team approval for new training runs |
+| 6 December 2026 | Optimised the custom CNN under a pre-declared plan: E1 85.65% / 82.07%, E2 83.00% / 80.04%, E3 (PLDD-UP pretrained, 0 project duplicates) 87.64% / 83.84% validation accuracy / macro-F1. Locked the E3 three-seed ensemble (88.52% / 84.52% validation) and evaluated it once on the 450 test images: **84.89% accuracy, 81.81% macro-F1**. All tests pass | Evaluate the locked SVM versions on test, choose the deployment model and add the CNN to the Streamlit interface |

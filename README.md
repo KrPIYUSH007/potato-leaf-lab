@@ -8,7 +8,7 @@ Custom CNN, RegNetY-400MF, MobileNetV2 and frozen-feature SVM experiments for se
 
 Research and dataset preparation are complete. Earlier validation results were 68.87% accuracy / 63.36% macro-F1 for v1, 73.29% / 69.31% for v2, 76.60% / 75.06% for v3, and 80.35% / 78.03% for v4. V2–V4 have now been reconstructed locally, each matching all 453 teammate-submitted validation predictions. All five versions support live image prediction in the interface.
 
-The standard-loss custom CNN (C1), trained from scratch, reached **79.03% validation accuracy** and **73.02% macro-F1**; the class-weighted CNN (C2) reached 62.69% and 61.26% (see [Phase IV results](PHASE_IV_RESULTS.md)). On 26 November the team decided not to train RegNetY-400MF and MobileNetV2. CNN optimization, model selection and test evaluation are next.
+**Custom CNN, 6 December:** the optimised custom CNN, pretrained on the external PLDD-UP potato leaf dataset and combined as a three-seed ensemble, reached **88.52% validation accuracy** and **84.52% macro-F1**. Evaluated once on the 450 reserved test images, it scored **84.89% accuracy and 81.81% macro-F1**, the project's first test-set result (see [Phase IV v2 results](PHASE_IV_V2_RESULTS.md)). The SVM versions have not yet been evaluated on test data. The earlier from-scratch CNNs C1 and C2 reached 79.03% / 73.02% and 62.69% / 61.26% on validation ([Phase IV results](PHASE_IV_RESULTS.md)). On 26 November the team decided not to train RegNetY-400MF and MobileNetV2.
 
 - [Development tracker](DEVELOPMENT_TRACKER.md) covers milestones, completed work and pending tasks.
 - [Model-testing interface](INTERFACE.md) provides upload, validation samples, V1–V5 live comparison and CSV export.
@@ -16,6 +16,7 @@ The standard-loss custom CNN (C1), trained from scratch, reached **79.03% valida
 - [Baseline results](PHASE_III_RESULTS.md) records the actual validation metrics, environment and remaining work.
 - [V5 experiment](V5.md) records the latest locally trained model, feature-fusion comparison and deployment bundle.
 - [Custom CNN results](PHASE_IV_RESULTS.md) compares both CNN variants with the baseline.
+- [Optimised CNN and final test result](PHASE_IV_V2_RESULTS.md) covers the v2 training changes, PLDD-UP pretraining and its duplicate audit, and the single test evaluation.
 - [Baseline setup and commands](BASELINE.md) explains training, saved models and image prediction.
 - [Latest Review 1 presentation](docs/presentations/Plant_Leaf_Review1_Literature_Updated.pptx).
 - [Research review document](docs/research/Potato_Leaf_Project_Research_Review.docx).

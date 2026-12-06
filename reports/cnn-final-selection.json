@@ -1,0 +1,52 @@
+{
+  "selected_configuration": "E3",
+  "validation_scores": {
+    "E1": {
+      "macro_f1": 0.8207043326963144,
+      "accuracy": 0.8565121412803532
+    },
+    "E2": {
+      "macro_f1": 0.8004244604293501,
+      "accuracy": 0.8300220750551877
+    },
+    "E3": {
+      "macro_f1": 0.838357151987851,
+      "accuracy": 0.8763796909492274
+    }
+  },
+  "c1_validation": {
+    "macro_f1": 0.7302071464084126,
+    "accuracy": 0.7902869757174393
+  },
+  "final_models": [
+    "runs/cnn-pre-v2",
+    "runs/cnn-pre-v2-seed7",
+    "runs/cnn-pre-v2-seed21"
+  ],
+  "ensemble_validation": {
+    "macro_f1": 0.8452394597823202,
+    "accuracy": 0.8852097130242825
+  },
+  "test_evaluated": true,
+  "test_report": "reports/cnn-final-test",
+  "test": {
+    "macro_f1": 0.8181395973581322,
+    "accuracy": 0.8488888888888889,
+    "images": 450,
+    "evaluated_once_at_utc": "2026-12-06T13:57:59Z"
+  },
+  "seed_validation_scores": {
+    "42": {
+      "macro_f1": 0.838357151987851,
+      "accuracy": 0.8763796909492274
+    },
+    "7": {
+      "macro_f1": 0.8584103300384965,
+      "accuracy": 0.8852097130242825
+    },
+    "21": {
+      "macro_f1": 0.8376791553530213,
+      "accuracy": 0.8785871964679912
+    }
+  }
+}

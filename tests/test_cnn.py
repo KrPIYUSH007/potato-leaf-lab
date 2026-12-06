@@ -66,7 +66,7 @@ def test_training_selects_best_epoch_and_never_sees_validation_in_updates():
         images[:7],
         labels[:7],
         torch.device("cpu"),
-        weighted=True,
+        loss_weighting='balanced',
         epochs=2,
         batch_size=7,
         learning_rate=1e-3,
