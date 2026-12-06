@@ -9,7 +9,7 @@ The final custom CNN is an equal-weight ensemble of three training seeds of conf
 | Model | Validation accuracy | Validation macro-F1 | Test accuracy | Test macro-F1 |
 |---|---:|---:|---:|---:|
 | B1 InceptionV3 + SVM (v1) | 68.87% | 63.36% | not measured | not measured |
-| v5 ConvNeXt-Tiny + RBF SVM | 82.12% | 80.04% | not measured | not measured |
+| v5 ConvNeXt-Tiny + RBF SVM | 82.12% | 80.04% | 83.11% (374/450) | 79.51% |
 | C1 CNN, standard loss (24 Nov) | 79.03% | 73.02% | not measured | not measured |
 | E1 optimised CNN, standard loss | 85.65% | 82.07% | – | – |
 | E2 optimised CNN, square-root class weights | 83.00% | 80.04% | – | – |
@@ -18,9 +18,32 @@ The final custom CNN is an equal-weight ensemble of three training seeds of conf
 | E3 seed 21 | 87.86% | 83.77% | – | – |
 | **Final: E3 three-seed ensemble** | **88.52%** (401/453) | **84.52%** | **84.89%** (382/450) | **81.81%** |
 
-The test score is the project's first measurement on the reserved test partition. The drop from validation (88.5% → 84.9% accuracy) is expected, because validation chose the configuration, the checkpoint of every run and the final model. **The test score is the honest estimate**; validation scores of all models, including v1–v5, are optimistic. The SVM versions have not been evaluated on test, so this document does not claim the CNN beats v5 on test data.
+The drop from validation (88.5% → 84.9% accuracy) is expected, because validation chose the configuration, the checkpoint of every run and the final model. **The test score is the honest estimate**; validation scores of all models are optimistic. v5 was evaluated once on the same test images afterwards (see [CNN vs v5 on test](#cnn-vs-v5-on-the-test-partition)); v1–v4 have not been evaluated on test.
 
 The final ensemble uses three 4.7 MB models (14.2 MB in total, 1.18 million parameters each), against about 112 MiB for the v5 bundle. Test inference for 450 images took 9 seconds on the RTX 3050 Ti, including test-time augmentation.
+
+## CNN vs v5 on the test partition
+
+v5 was evaluated once on the same 450 test images on 6 December 2026, using the published release bundle (`inference-models-v1`) and the interface's own `ImagePredictor` ([scripts/evaluate_svm_bundle.py](scripts/evaluate_svm_bundle.py)). Before the test run, the downloaded bundle reproduced all 453 recorded v5 validation predictions ([check](reports/v5-check-val/metrics.json)), confirming it is the same model.
+
+| Model | Test correct | Test accuracy | Test macro-F1 | Bundle size |
+|---|---:|---:|---:|---:|
+| **CNN (E3 three-seed ensemble)** | **382 / 450** | **84.89%** | **81.81%** | 14.2 MB |
+| v5 ConvNeXt-Tiny + RBF SVM | 374 / 450 | 83.11% | 79.51% | about 112 MiB |
+
+| Category | Test images | CNN recall | v5 recall |
+|---|---:|---:|---:|
+| Bacteria | 85 | **94.12%** | 91.76% |
+| Fungi | 109 | 85.32% | **87.16%** |
+| Healthy | 29 | **82.76%** | 65.52% |
+| Nematode | 12 | **58.33%** | 41.67% |
+| Pest | 95 | **77.89%** | 70.53% |
+| Phytophthora | 43 | 76.74% | **83.72%** |
+| Virus | 77 | 92.21% | **96.10%** |
+
+**Is the difference real?** On the same images, both models were right on 342, only the CNN was right on 40, only v5 on 32, and both were wrong on 36. An exact McNemar test on those 40 vs 32 disagreements gives p = 0.41, so **the 8-image accuracy gap is not statistically significant** on 450 images: the two models perform similarly overall. The clearer differences are per category: the CNN is better on healthy (+5 images), pest (+7) and nematode (+2), and v5 on phytophthora (+3) and virus (+3). v5 confuses pest with fungi more often (19 pest images predicted as fungi, against 8 for the CNN). The CNN is about 8 times smaller.
+
+Reports: [v5 test metrics](reports/v5-final-test/metrics.json), [predictions](reports/v5-final-test/test_predictions.csv), [confusion matrix](reports/v5-final-test/confusion_matrix.csv), [run record](reports/v5-final-test/run.json).
 
 ## What changed from C1
 
@@ -66,7 +89,7 @@ Compared with C1 on validation, healthy recall rose from 51.6% to 83.9%, nematod
 ## Limits
 
 - Validation selected the configuration (E1/E2/E3), each run's best epoch and the use of three seeds, so validation scores are optimistic. The single test evaluation was run after the model was locked and nothing was changed afterwards.
-- v1–v5 have no test scores yet. A fair final comparison needs each locked SVM version evaluated once on the same 450 test images.
+- v1–v4 have no test scores. The CNN–v5 accuracy difference on test is not statistically significant (p = 0.41).
 - Nematode has 9 validation and 12 test images, so its recall moves by 8–11 points per image.
 - Seed results varied (validation macro-F1 83.8%–85.8%), which is why the final model averages three seeds.
 - Exact numeric reproduction on other hardware or package versions is unverified; some CUDA operations are not fully deterministic.
@@ -96,4 +119,4 @@ Model bundles `runs/cnn-pre-v2`, `runs/cnn-pre-v2-seed7` and `runs/cnn-pre-v2-se
 & ./.venv/Scripts/python.exe -m leaflab cnn-predict --model runs/cnn-pre-v2 runs/cnn-pre-v2-seed7 runs/cnn-pre-v2-seed21 --image 'path/to/leaf.jpg'
 ```
 
-**Next steps:** evaluate the locked v5 (and optionally v1–v4) once on the test partition for a like-for-like final comparison, and connect the CNN ensemble to the Streamlit interface.
+**Next steps:** choose the deployment model (CNN and v5 are statistically similar on test; the CNN is smaller and stronger on healthy, pest and nematode) and connect the CNN ensemble to the Streamlit interface.

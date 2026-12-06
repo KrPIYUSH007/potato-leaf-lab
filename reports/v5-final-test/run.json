@@ -1,0 +1,32 @@
+{
+  "created_at_utc": "2026-12-06T15:30:51.427106+00:00",
+  "split": "test",
+  "manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
+  "model": "runs/baseline-v5",
+  "model_metadata_sha256": "553a5859c451871b13bd6d19672e4dc98b8c4e68157e1132d6ca43de521aa629",
+  "artifact_sha256": {
+    "classifier.joblib": "8a821afbd632dc5ea0829d48ea9ccd40811be46f099348d1e155a6d1b48ee7b9",
+    "convnext.pt": "94be76d71ff32c49a6495606d9b97f7b2bf7515affd9b34f47a4a39afa9bf4dc"
+  },
+  "device": "cuda",
+  "inference_seconds": 23.261488699994516,
+  "environment": {
+    "recorded_at_utc": "2026-12-06T15:30:51.427106+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "torchvision": "0.24.1+cu128",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "Pillow": "13.0.0",
+      "joblib": "1.6.0"
+    },
+    "cuda_available": true,
+    "torch_cuda_runtime": "12.8",
+    "cudnn_version": 91002,
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "gpu_memory_bytes": 4294443008,
+    "cuda_matrix_multiply_passed": true
+  }
+}
