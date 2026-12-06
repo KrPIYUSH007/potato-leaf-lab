@@ -6,13 +6,16 @@ Custom CNN, RegNetY-400MF, MobileNetV2 and frozen-feature SVM experiments for se
 
 **Latest locally verified result, v5:** ConvNeXt-Tiny features + RBF SVM achieved **82.12% validation accuracy** and **80.04% macro-F1**, or 372/453 correct predictions. The saved model supports CPU/CUDA image prediction. See [V5 results and commands](V5.md). The test partition remains reserved.
 
-Research and dataset preparation are complete. Earlier validation results were 68.87% accuracy / 63.36% macro-F1 for v1, 73.29% / 69.31% for v2, 76.60% / 75.06% for v3, and 80.35% / 78.03% for v4. V2–V4 have now been reconstructed locally, each matching all 453 teammate-submitted validation predictions. All five versions support live image prediction in the interface. Custom CNN and transfer-model training are next.
+Research and dataset preparation are complete. Earlier validation results were 68.87% accuracy / 63.36% macro-F1 for v1, 73.29% / 69.31% for v2, 76.60% / 75.06% for v3, and 80.35% / 78.03% for v4. V2–V4 have now been reconstructed locally, each matching all 453 teammate-submitted validation predictions. All five versions support live image prediction in the interface.
+
+The standard-loss custom CNN (C1), trained from scratch, reached **79.03% validation accuracy** and **73.02% macro-F1**; the class-weighted CNN (C2) reached 62.69% and 61.26% (see [Phase IV results](PHASE_IV_RESULTS.md)). On 26 November the team decided not to train RegNetY-400MF and MobileNetV2. CNN optimization, model selection and test evaluation are next.
 
 - [Development tracker](DEVELOPMENT_TRACKER.md) covers milestones, completed work and pending tasks.
 - [Model-testing interface](INTERFACE.md) provides upload, validation samples, V1–V5 live comparison and CSV export.
 - [V2–V4 reconstruction](REBUILT_MODELS.md) documents the completed bundles, recorded recipes and verification.
 - [Baseline results](PHASE_III_RESULTS.md) records the actual validation metrics, environment and remaining work.
 - [V5 experiment](V5.md) records the latest locally trained model, feature-fusion comparison and deployment bundle.
+- [Custom CNN results](PHASE_IV_RESULTS.md) compares both CNN variants with the baseline.
 - [Baseline setup and commands](BASELINE.md) explains training, saved models and image prediction.
 - [Latest Review 1 presentation](docs/presentations/Plant_Leaf_Review1_Literature_Updated.pptx).
 - [Research review document](docs/research/Potato_Leaf_Project_Research_Review.docx).

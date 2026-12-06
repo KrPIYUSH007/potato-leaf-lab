@@ -33,7 +33,32 @@ def main():
     predict.add_argument('--model', default='runs/baseline-v1')
     predict.add_argument('--image', required=True)
     predict.add_argument('--device', choices=['auto', 'cpu', 'cuda'], default='auto')
+    cnn = sub.add_parser('cnn', help='Train the custom CNN from scratch and validate it')
+    cnn.add_argument('--variant', choices=['standard', 'weighted'], required=True)
+    cnn.add_argument('--data', default='data/raw')
+    cnn.add_argument('--manifest', default='reports/data-v1/manifest.csv')
+    cnn.add_argument('--out', required=True)
+    cnn.add_argument('--report', required=True)
+    cnn.add_argument('--cache', default='runs/image-cache')
+    cnn.add_argument('--epochs', type=int, default=50)
+    cnn.add_argument('--patience', type=int, default=8)
+    cnn.add_argument('--batch-size', type=int, default=32)
+    cnn.add_argument('--learning-rate', type=float, default=1e-3)
+    cnn.add_argument('--seed', type=int, default=42)
+    cnn.add_argument('--limit', type=int, help='Smoke test: use only the first N images of each category per split')
+    cnn.add_argument('--device', choices=['auto', 'cpu', 'cuda'], default='auto')
+    cnn_predict = sub.add_parser('cnn-predict', help='Classify an image with a saved CNN bundle')
+    cnn_predict.add_argument('--model', required=True)
+    cnn_predict.add_argument('--image', required=True)
+    cnn_predict.add_argument('--device', choices=['auto', 'cpu', 'cuda'], default='auto')
     args = parser.parse_args()
+    if args.command in ('cnn', 'cnn-predict'):
+        from . import cnn as cnn_commands
+        if args.command == 'cnn':
+            cnn_commands.run_cnn(args)
+        else:
+            cnn_commands.predict_image(args.model, args.image, args.device)
+        return
     if args.command == 'download':
         download(args.data, args.workers)
     elif args.command == 'prepare':

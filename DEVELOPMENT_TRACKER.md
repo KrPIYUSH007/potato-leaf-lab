@@ -8,14 +8,14 @@ Develop a seven-category potato leaf image classifier. Compare five experiments 
 
 ## Current position
 
-**Dataset preparation and the locally trained v5 SVM experiment are complete. Custom CNN and transfer-model training remain pending.** V5 selected ConvNeXt-Tiny features with an RBF SVM and achieved **82.12% validation accuracy** and **80.04% macro-F1**, with 372/453 correct predictions. The saved v5 bundle passed CPU/CUDA image-prediction checks. V4's submitted validation predictions recorded 80.35% accuracy and 78.03% macro-F1. The 450-image test partition remains reserved. Formal guide acceptance remains unconfirmed.
+**Dataset preparation, the SVM experiments (v1–v5) and both custom CNN variants are complete. RegNetY-400MF and MobileNetV2 were dropped by team decision on 26 November. CNN optimization, then evaluation and model selection, are next.** On the 453 validation images, v5 (ConvNeXt-Tiny features + RBF SVM) achieved **82.12% accuracy** and **80.04% macro-F1**, V4 recorded 80.35% and 78.03%, and the standard-loss custom CNN C1 achieved **79.03%** and **73.02%**, against the original baseline's 68.87% and 63.36%. The class-weighted CNN C2 achieved 62.69% and 61.26%. The SVM versions were selected across many settings on the same validation partition. The 450-image test partition remains reserved. Formal guide acceptance remains unconfirmed.
 
 | Phase | Status | Completion milestone |
 |---|---|---|
 | 1. Research and scope | Materials prepared; guide acceptance pending confirmation | Scope, literature survey and design accepted |
 | 2. Dataset preparation | Complete, with documented audit limitations | Audited dataset and fixed partitions ready |
 | 3. Environment and baseline | Complete | Saved InceptionV3 + SVM with validation results and verified CPU/GPU prediction |
-| 4. CNN and transfer-model development | Model definitions added; training pending | RegNetY-400MF, MobileNetV2 and both custom CNN experiments completed |
+| 4. CNN development | Complete: custom CNN C1 and C2 trained; RegNetY-400MF and MobileNetV2 dropped by team decision (26 November) | Both custom CNN experiments completed |
 | 5. Evaluation and model selection | Pending | Selected model evaluated on held-out test data |
 | 6. Application integration | Working local V1–V5 testing interface | All five bundles, image upload, sample selection, comparison and CSV export verified; future neural models remain to be integrated |
 | 7. Final testing and submission | Pending | Tested demo, final report and presentation ready |
@@ -170,25 +170,29 @@ Saved/live prediction agreement verifies integration. It does not establish that
 | Experiment | Current status |
 |---|---|
 | SVM experiments (v1 to v5) | V5 locally trained and verified; 82.12% validation accuracy and 80.04% macro-F1 |
-| RegNetY-400MF | Seven-category definition added; training pending |
-| MobileNetV2 | Seven-category definition added; training pending |
-| Custom CNN with standard loss | Implementation and training pending |
-| Custom CNN with class-weighted loss | Implementation and training pending |
+| RegNetY-400MF | Dropped by team decision, 26 November (definition remains in `leaflab/models.py`) |
+| MobileNetV2 | Dropped by team decision, 26 November (definition remains in `leaflab/models.py`) |
+| Custom CNN with standard loss (C1) | Complete; 79.03% validation accuracy and 73.02% macro-F1 |
+| Custom CNN with class-weighted loss (C2) | Complete; 62.69% validation accuracy and 61.26% macro-F1 |
 
 - [x] Add RegNetY-400MF and MobileNetV2 definitions with seven-category output layers.
 - [x] Define separate head-training and final-backbone fine-tuning stages, preserving frozen batch-normalization statistics.
 - [x] Verify ImageNet-pretrained model loading and seven-category synthetic-input outputs on CUDA; all project tests pass. See [model readiness report](reports/transfer_models.json).
-- [ ] Train the RegNetY-400MF head, then fine-tune its final backbone stage using the fixed training/validation partitions.
-- [ ] Train the MobileNetV2 head, then fine-tune its final four feature blocks using the same partitions.
+- [x] ~~Train RegNetY-400MF~~ — dropped by team decision, 26 November.
+- [x] ~~Train MobileNetV2~~ — dropped by team decision, 26 November.
 - [ ] Record checkpoints, configurations and validation results for both pretrained models.
 
-- [ ] Implement the proposed four-block CNN with 32, 64, 128 and 256 filters.
-- [ ] Implement 224 × 224 RGB preprocessing, normalization and training-only augmentation.
-- [ ] Train with standard cross-entropy and save the selected validation checkpoint.
-- [ ] Train the matched class-weighted variant using weights calculated from training counts.
-- [ ] Record configurations, seeds, training curves and validation metrics for both variants.
+- [x] Implement the proposed four-block CNN with 32, 64, 128 and 256 filters.
+- [x] Implement 224 × 224 RGB preprocessing, normalization and training-only augmentation.
+- [x] Train with standard cross-entropy and save the selected validation checkpoint.
+- [x] Train the matched class-weighted variant using weights calculated from training counts.
+- [x] Record configurations, seeds, training curves and validation metrics for both variants.
 
 Milestone: all four neural-network experiments have reproducible training runs and validation results. Select settings using validation macro-F1, alongside accuracy and per-category recall. Keep the test partition reserved for final evaluation.
+
+Custom CNN experiments completed on 24 November 2026 on an RTX 3050 Ti (4 GB). C1 selected epoch 49: accuracy 79.03%, macro-F1 73.02%. C2 selected epoch 44: accuracy 62.69%, macro-F1 61.26%; nematode recall rose to 8/9 but pest recall fell to 28.7%. Both models peaked near the 50-epoch limit. Fourteen tests passed. Training curves are recorded per epoch in `history.csv`. See [Phase IV results](PHASE_IV_RESULTS.md).
+
+Open decisions: whether to run longer-training or additional-seed variants before locking the model.
 
 ## 5. Evaluation and model selection
 
@@ -239,6 +243,7 @@ The original project folder is `C:/Users/Lenovo/.codex/visualizations/2026/10/26
 - [V5 results and reproduction](V5.md)
 - [Local model-testing interface](INTERFACE.md)
 - [V2–V4 reconstruction and verification](REBUILT_MODELS.md)
+- [Phase IV custom CNN results](PHASE_IV_RESULTS.md)
 - [Baseline reproduction and image prediction](BASELINE.md)
 - [Dataset preparation and reproduction](DATASET.md)
 - [Fixed dataset manifest](reports/data-v1/manifest.csv)
@@ -262,9 +267,12 @@ Update this file after each development task with the date, completed checklist 
 | 23 November 2026 | Added RegNetY-400MF and MobileNetV2 to the comparison scope and implemented their seven-category definitions with staged fine-tuning | Train the additional models and implement the custom CNN variants |
 | 24 November 2026 | Optimized Phase III baseline: Baseline-v2 (73.29% acc, 69.31% F1), Baseline-v3 (76.60% acc, 75.06% F1), and Champion Baseline-v4 (80.35% acc, 78.03% F1). Saved models and reports in runs/ and reports/ | Train custom CNN and transfer models |
 | 25 November 2026 | Reviewed and pulled teammates' optimization scripts, reports and PDFs. Recomputed v2–v4 metrics from submitted validation predictions and passed all 10 existing tests against the incoming revision. Recorded missing artifacts, cache provenance and inference/reproduction gaps | Obtain or regenerate optimized artifacts, reproduce image prediction and continue neural-network experiments |
+| 24 November 2026 | Completed Phase IV locally on branch `cnn-training` (Niketh). Implemented the custom CNN, passed 14 tests and two smoke runs, trained C1 and C2 for 50 epochs each. C1: accuracy 79.03%, macro-F1 73.02%. C2: 62.69%, 61.26% | Team review of results; decide on longer training or extra seeds; then lock the model and run test evaluation |
 | 26 November 2026 | Implemented and trained v5 in the original checkout. Compared 31 candidates, selected ConvNeXt-Tiny + RBF SVM, measured 82.12% validation accuracy and 80.04% macro-F1, verified CPU/CUDA saved-image prediction and passed 13 tests | Train the custom CNN and planned transfer models, then compare deployment costs before final testing |
 | 29 November 2026 | Built the local Streamlit interface for V1/V5 live testing and V1–V5 validation comparison. Verified 14 recorded predictions, real browser upload/inference/export, invalid-input handling and mobile layout. All 17 tests pass | Train remaining neural models, integrate additional saved bundles and complete final evaluation |
 | 29 November 2026 | Reconstructed V2–V4, each matching all 453 historical validation predictions. Enabled all five versions in the interface and CLI. Verified 35 CPU category samples, three CUDA CLI cases and a five-model browser/CSV comparison. All 21 tests pass | Train the remaining neural models and complete deployment comparison/final evaluation |
 | 29 November 2026 | Confirmed the reported Fungi/Pest misclassification and added visible validation-label correctness checks to the interface and CSV exports. Verified the exact photo in the browser and passed 22 tests | Investigate Fungi/Pest confusion in a controlled training experiment |
 | 30 November 2026 | Copied and SHA-256 verified all 450 held-out test images into data/test_images, grouped into seven categories, with a local manifest and attribution. Originals and fixed splits preserved; images remain ignored by Git | Keep test images reserved for final evaluation |
 | 30 November 2026 | Published the exact saved V1–V5 inference bundles as GitHub release assets and added verified downloads on first use for Streamlit Cloud. A fresh unauthenticated V5 download matched the original CPU prediction; all 25 tests pass. Verified the live site lists five available models and returns Healthy for an uploaded healthy validation leaf | Continue controlled model improvements and final evaluation |
+| 26 November 2026 | Team decided not to train RegNetY-400MF and MobileNetV2; Phase 4 consists of the two custom CNN variants. `leaflab/models.py` remains in the repository | Optimize the custom CNN |
+| 6 December 2026 | Merged the latest `main` (v5, V2–V4 reconstruction, Streamlit interface and cloud deployment) with the local custom CNN work on branch `cnn-training` | Implement CNN optimizations and seek team approval for new training runs |
