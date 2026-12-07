@@ -26,6 +26,8 @@ When the custom CNN bundles (`runs/cnn-pre-v2`, `runs/cnn-pre-v2-seed7`, `runs/c
 2. If it is at least **50%** sure, its answer is shown as a **confident result**.
 3. Otherwise V5 also classifies the photo. If both agree, the answer is shown with a **please double-check** warning. If they disagree, the app shows the answer of the model that was more reliable on validation for the category it predicted, and marks the result **uncertain**.
 
+**Nematode caution.** When the final answer or V5 is nematode, or the CNN gives nematode at least 10%, the app adds a note that nematodes attack the roots and cannot be confirmed from leaves, with advice to check roots for galls or cysts or request a soil test. Compare models shows the same note when any selected model predicts nematode. The 10% level was chosen on validation: the note appears on 14 of 453 validation photos and covers 8 of the 9 nematode photos. The dataset authors describe the nematode photos as yellowing leaves with symptoms similar to water and nutrient deficiency ([Shabrina et al., 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10733095/)).
+
 The result shows the CNN's top three category probabilities, which model decided and whether V5 was consulted. **Download result** saves these details as CSV. The threshold and tie-break were chosen on validation data only (`scripts/build_fallback.py select`); the rule is in [leaflab/fallback.py](leaflab/fallback.py) and its results are in [Phase IV v2 results](PHASE_IV_V2_RESULTS.md#smart-check-confidence-based-fallback). On a fresh server, such as Streamlit Cloud, the CNN bundles download from the project's GitHub release on first use (about 14 MB, hash-verified; see [STREAMLIT_CLOUD.md](STREAMLIT_CLOUD.md)).
 
 ## Test a photo

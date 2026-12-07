@@ -101,3 +101,21 @@ class CNNEnsemble:
         with self.lock:
             values = self.cnn.ensemble_log_probs(self.models, batch, self.device)[0].exp().cpu().tolist()
         return dict(zip(CLASSES, values))
+
+
+NEMATODE_ALERT_PROBABILITY = 0.10  # chosen on validation: shown on 14/453 photos, covering 8 of 9 nematode photos
+NEMATODE_ADVICE = ('Nematodes attack the roots, so leaf symptoms alone cannot confirm them: yellowing and stunting '
+                   'can also come from water or nutrient stress, and our models often confuse nematode with '
+                   'bacteria or fungi. To confirm, dig up a plant and look for galls or small cysts on the roots, '
+                   'or ask for a soil test.')
+
+
+def nematode_alert(result):
+    """Return a nematode caution for a Smart check result, or None when nematode is not a likely answer."""
+    probability = float(result.get('probabilities', {}).get('nematode', 0.0))
+    if result['category'] == 'nematode':
+        return 'Nematode result: please confirm. ' + NEMATODE_ADVICE
+    if result.get('v5_category') == 'nematode' or probability >= NEMATODE_ALERT_PROBABILITY:
+        return (f'Nematode damage is also possible (CNN {probability:.0%}'
+                f'{", V5 says nematode" if result.get("v5_category") == "nematode" else ""}). ' + NEMATODE_ADVICE)
+    return None

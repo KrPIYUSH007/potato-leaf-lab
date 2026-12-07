@@ -129,3 +129,65 @@ def test_smart_check_mode_in_app(monkeypatch, tmp_path):
     assert state['v5_calls'] == 1 and app.error and not app.exception
     app.radio(key='mode').set_value('Compare models').run()
     assert app.multiselect(key='selected_models').options == ['V5 · Model 5'] and not app.exception
+
+
+def test_nematode_alert_rules():
+    confident = fallback.decide(probabilities('nematode', 0.8), never_called, CONFIG)
+    assert fallback.nematode_alert({**confident, 'probabilities': probabilities('nematode', 0.8)}).startswith(
+        'Nematode result')
+    possible = {'category': 'bacteria', 'v5_category': None,
+                'probabilities': {**probabilities('bacteria', 0.7), 'nematode': 0.12}}
+    assert 'also possible (CNN 12%)' in fallback.nematode_alert(possible)
+    assert 'V5 says nematode' in fallback.nematode_alert({**possible, 'v5_category': 'nematode',
+                                                          'probabilities': probabilities('bacteria', 0.4)})
+    assert fallback.nematode_alert({'category': 'bacteria', 'v5_category': None,
+                                    'probabilities': {**probabilities('bacteria', 0.9), 'nematode': 0.09}}) is None
+    assert 'roots' in fallback.NEMATODE_ADVICE
+
+
+def test_nematode_alert_is_shown_in_both_app_modes(monkeypatch, tmp_path):
+    pytest.importorskip('torch')
+    pytest.importorskip('streamlit')
+    from streamlit.testing.v1 import AppTest
+    from leaflab import inference
+
+    (tmp_path / 'data/raw/nematode').mkdir(parents=True)
+    Image.new('RGB', (32, 32), (180, 170, 60)).save(tmp_path / 'data/raw/nematode/leaf.jpg')
+    (tmp_path / 'runs/cnn-a').mkdir(parents=True)
+    (tmp_path / 'runs/cnn-a/model.pt').write_bytes(b'weights')
+    (tmp_path / 'runs/cnn-a/metadata.json').write_text(json.dumps(
+        {'model_sha256': hashlib.sha256(b'weights').hexdigest()}))
+    (tmp_path / 'reports/fallback').mkdir(parents=True)
+    (tmp_path / 'reports/fallback/config.json').write_text(json.dumps({**CONFIG, 'cnn_models': ['runs/cnn-a']}))
+    catalog = [{'version': n, 'name': f'Model {n}', 'path': str(tmp_path / f'v{n}'), 'ready': n == 5,
+                'status': 'Ready', 'signature': str(n), 'metrics': {}} for n in range(1, 6)]
+    monkeypatch.setattr(inference, 'PROJECT_ROOT', tmp_path)
+    monkeypatch.setattr(inference, 'model_catalog', lambda: catalog)
+    monkeypatch.setattr(inference, 'validation_samples', lambda: [
+        {'path': 'nematode/leaf.jpg', 'label': 'nematode', 'split': 'val'}])
+
+    class FakeEnsemble:
+        def __init__(self, paths, device):
+            pass
+
+        def probabilities(self, image):
+            return {**probabilities('bacteria', 0.75), 'nematode': 0.2}
+
+    class FakePredictor:
+        def __init__(self, path, device):
+            pass
+
+        def predict(self, image):
+            return 'nematode'
+
+    monkeypatch.setattr(fallback, 'CNNEnsemble', FakeEnsemble)
+    monkeypatch.setattr(inference, 'ImagePredictor', FakePredictor)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / 'app.py'), default_timeout=30).run()
+    app.button(key='use_sample').click().run()
+    app.button(key='analyse_smart').click().run()
+    assert not app.exception and app.session_state['smart_result']['category'] == 'bacteria'
+    assert any('Nematode damage is also possible (CNN 20%)' in item.value for item in app.info)
+    app.radio(key='mode').set_value('Compare models').run()
+    app.button(key='analyse').click().run()
+    assert not app.exception
+    assert any(item.value.startswith('V5 predicted nematode.') for item in app.info)

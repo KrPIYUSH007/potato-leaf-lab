@@ -60,6 +60,8 @@ On test, the fallback changed 12 CNN answers: 8 became correct and 2 became inco
 
 The main benefit is the **flag**: confident answers were right about 91% of the time on test, while the 60 flagged photos were right about 57% of the time, so the flag points users to the photos that need an expert. Agreement between the models after a low-confidence CNN answer is not strong evidence on its own (37.5% correct on validation), so the app asks users to double-check those too.
 
+**Nematode caution (7 December).** Nematode is the weakest category (6 of 12 correct on test, with misses mostly predicted as bacteria at 64–67% confidence). The dataset paper describes these photos as yellowing leaves with symptoms similar to water and nutrient deficiency ([Shabrina et al., 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10733095/)), so leaf images alone may not identify nematode damage reliably. The app therefore adds a root-check advice note when nematode is the answer, V5's answer, or at least 10% of the CNN's probability (chosen on validation: 14 of 453 photos, covering 8 of 9 nematode photos). An online search found no independent nematode leaf-photo dataset: other listings were copies of this dataset, an apparently derived and augmented Kaggle set, or microscope images of the worms.
+
 Reports: [validation](reports/fallback/validation_metrics.json) and [test](reports/fallback/test_metrics.json) metrics, with per-image decisions in `validation_decisions.csv` and `test_decisions.csv`.
 
 ## What changed from C1

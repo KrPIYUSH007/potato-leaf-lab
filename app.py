@@ -13,7 +13,7 @@ from PIL import UnidentifiedImageError
 from leaflab.inference import (PROJECT_ROOT, ImagePredictor, decode_image,
                                model_catalog, validation_reference, validation_samples)
 from leaflab.cloud import ensure_cnn_model, ensure_model, published_cnn_models, published_models
-from leaflab.fallback import CNNEnsemble, decide, load_config
+from leaflab.fallback import NEMATODE_ADVICE, CNNEnsemble, decide, load_config, nematode_alert
 
 st.set_page_config(page_title='Potato Leaf Lab', page_icon='🌿', layout='wide')
 st.markdown('''<style>
@@ -103,6 +103,9 @@ def render_smart_check(image, image_name, sample_label, device, config, v5_entry
     kind, template = STATUS_TEXT[result['status']]
     getattr(st, kind)(template.format(confidence=result['cnn_confidence'], cnn=result['cnn_category'].title(),
                                       v5=(result['v5_category'] or '').title(), decided_by=result['decided_by']))
+    alert = nematode_alert(result)
+    if alert:
+        st.info(alert, icon='🪱')
     if sample_label:
         if result['category'] == sample_label:
             st.caption(f'Correct for this validation sample (dataset label: {sample_label.title()}).')
@@ -268,6 +271,9 @@ with test_tab:
                                 st.success('Correct for this validation sample')
                             else:
                                 st.warning(f'Incorrect for this validation sample. Dataset label: {sample_label.title()}.')
+                nematode_models = [row['model'] for row in results if row['category'] == 'nematode']
+                if nematode_models:
+                    st.info(f'{", ".join(nematode_models)} predicted nematode. ' + NEMATODE_ADVICE, icon='🪱')
                 if results:
                     st.caption('Processing time includes model loading when needed.')
                     output = io.StringIO()
