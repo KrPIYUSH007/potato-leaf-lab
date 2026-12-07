@@ -1,0 +1,148 @@
+{
+  "partition": "test",
+  "images": 450,
+  "class_order": [
+    "bacteria",
+    "fungi",
+    "healthy",
+    "nematode",
+    "pest",
+    "phytophthora",
+    "virus"
+  ],
+  "accuracy": 0.8622222222222222,
+  "macro_f1": 0.8323869642312365,
+  "classification_report": {
+    "bacteria": {
+      "precision": 0.8901098901098901,
+      "recall": 0.9529411764705882,
+      "f1-score": 0.9204545454545454,
+      "support": 85.0
+    },
+    "fungi": {
+      "precision": 0.8392857142857143,
+      "recall": 0.8623853211009175,
+      "f1-score": 0.8506787330316742,
+      "support": 109.0
+    },
+    "healthy": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8275862068965517,
+      "f1-score": 0.8421052631578947,
+      "support": 29.0
+    },
+    "nematode": {
+      "precision": 0.8571428571428571,
+      "recall": 0.5,
+      "f1-score": 0.631578947368421,
+      "support": 12.0
+    },
+    "pest": {
+      "precision": 0.8505747126436781,
+      "recall": 0.7789473684210526,
+      "f1-score": 0.8131868131868132,
+      "support": 95.0
+    },
+    "phytophthora": {
+      "precision": 0.9,
+      "recall": 0.8372093023255814,
+      "f1-score": 0.8674698795180723,
+      "support": 43.0
+    },
+    "virus": {
+      "precision": 0.8588235294117647,
+      "recall": 0.948051948051948,
+      "f1-score": 0.9012345679012346,
+      "support": 77.0
+    },
+    "accuracy": 0.8622222222222222,
+    "macro avg": {
+      "precision": 0.8647256515338231,
+      "recall": 0.8153030461809484,
+      "f1-score": 0.8323869642312365,
+      "support": 450.0
+    },
+    "weighted avg": {
+      "precision": 0.8620407780559909,
+      "recall": 0.8622222222222222,
+      "f1-score": 0.8598036268100185,
+      "support": 450.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      81,
+      1,
+      0,
+      0,
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      94,
+      0,
+      0,
+      9,
+      3,
+      3
+    ],
+    [
+      0,
+      0,
+      24,
+      1,
+      1,
+      0,
+      3
+    ],
+    [
+      4,
+      2,
+      0,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      9,
+      3,
+      0,
+      74,
+      1,
+      4
+    ],
+    [
+      0,
+      4,
+      1,
+      0,
+      2,
+      36,
+      0
+    ],
+    [
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      73
+    ]
+  ],
+  "status_counts": {
+    "confident": 390,
+    "agreed": 28,
+    "uncertain": 32
+  },
+  "status_accuracy": {
+    "confident": 0.9076923076923077,
+    "agreed": 0.75,
+    "uncertain": 0.40625
+  },
+  "note": "Estimate: both models' test scores were already known when this rule was built; the threshold and tie-break were chosen on validation only."
+}

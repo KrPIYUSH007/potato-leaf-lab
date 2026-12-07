@@ -11,7 +11,7 @@ Research and dataset preparation are complete. Earlier validation results were 6
 **Custom CNN, 6 December:** the optimised custom CNN, pretrained on the external PLDD-UP potato leaf dataset and combined as a three-seed ensemble, reached **88.52% validation accuracy** and **84.52% macro-F1**. Evaluated once on the 450 reserved test images, it scored **84.89% accuracy and 81.81% macro-F1**, the project's first test-set result. v5, evaluated once on the same test images, scored 83.11% and 79.51%; the accuracy difference is not statistically significant (McNemar p = 0.41), but the CNN is about 8 times smaller and stronger on healthy, pest and nematode (see [Phase IV v2 results](PHASE_IV_V2_RESULTS.md)). The earlier from-scratch CNNs C1 and C2 reached 79.03% / 73.02% and 62.69% / 61.26% on validation ([Phase IV results](PHASE_IV_RESULTS.md)). On 26 November the team decided not to train RegNetY-400MF and MobileNetV2.
 
 - [Development tracker](DEVELOPMENT_TRACKER.md) covers milestones, completed work and pending tasks.
-- [Model-testing interface](INTERFACE.md) provides upload, validation samples, V1–V5 live comparison and CSV export.
+- [Model-testing interface](INTERFACE.md) provides upload, validation samples, the **Smart check** (custom CNN with a V5 second opinion and an uncertainty flag), V1–V5 live comparison and CSV export.
 - [V2–V4 reconstruction](REBUILT_MODELS.md) documents the completed bundles, recorded recipes and verification.
 - [Baseline results](PHASE_III_RESULTS.md) records the actual validation metrics, environment and remaining work.
 - [V5 experiment](V5.md) records the latest locally trained model, feature-fusion comparison and deployment bundle.

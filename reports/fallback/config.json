@@ -1,0 +1,38 @@
+{
+  "created_at_utc": "2026-12-07T16:41:37.972494+00:00",
+  "description": "CNN ensemble answers when confident; otherwise V5 is consulted (see leaflab/fallback.py)",
+  "threshold": 0.5,
+  "precision": {
+    "cnn": {
+      "bacteria": 0.9518072289156626,
+      "fungi": 0.9043478260869565,
+      "healthy": 0.7647058823529411,
+      "nematode": 0.6666666666666666,
+      "pest": 0.8295454545454546,
+      "phytophthora": 0.9230769230769231,
+      "virus": 0.9058823529411765
+    },
+    "v5": {
+      "bacteria": 0.9625,
+      "fungi": 0.7692307692307693,
+      "healthy": 0.7058823529411765,
+      "nematode": 0.75,
+      "pest": 0.7021276595744681,
+      "phytophthora": 0.9166666666666666,
+      "virus": 0.9047619047619048
+    }
+  },
+  "cnn_models": [
+    "runs/cnn-pre-v2",
+    "runs/cnn-pre-v2-seed7",
+    "runs/cnn-pre-v2-seed21"
+  ],
+  "second_model_version": 5,
+  "selected_on": "validation (453 images) only; highest macro-F1, then accuracy, then higher threshold",
+  "manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
+  "cnn_model_sha256": [
+    "e2aa26eb6f929e69c2e43ba8d00a62fe0542b2fb1940191ee94f3d8713e7ad1c",
+    "734cfb6cb8be3acbde3fd6c10c7c23cebb00c7a1500bfb3974cc12d6f75548d6",
+    "7ae2ec47c697ba6082ed71aa5d632feb9307d210e50dff72f89d2960e376523a"
+  ]
+}

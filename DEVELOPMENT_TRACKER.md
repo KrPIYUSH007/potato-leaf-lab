@@ -225,7 +225,8 @@ Proposed application structure: browser interface → Python prediction service 
 - [x] Add side-by-side model testing, CSV export and a five-version validation-results table.
 - [x] Check real browser uploads, invalid-file feedback, stale-result clearing and mobile layout; all 17 tests pass.
 - [x] Integrate locally reconstructed V2–V4 bundles and their image-prediction adapters.
-- [ ] Connect future trained CNN/transfer models and the eventual final deployment model.
+- [x] Connect the custom CNN ensemble through the **Smart check** mode: CNN first, V5 second opinion below 50% CNN confidence, low-confidence results flagged (7 December).
+- [ ] Publish the CNN bundles as release assets so Smart check runs on Streamlit Cloud.
 
 Milestone: a user can upload a valid image and receive its predicted category through the complete application.
 
@@ -285,3 +286,4 @@ Update this file after each development task with the date, completed checklist 
 | 6 December 2026 | Merged the latest `main` (v5, V2–V4 reconstruction, Streamlit interface and cloud deployment) with the local custom CNN work on branch `cnn-training` | Implement CNN optimizations and seek team approval for new training runs |
 | 6 December 2026 | Optimised the custom CNN under a pre-declared plan: E1 85.65% / 82.07%, E2 83.00% / 80.04%, E3 (PLDD-UP pretrained, 0 project duplicates) 87.64% / 83.84% validation accuracy / macro-F1. Locked the E3 three-seed ensemble (88.52% / 84.52% validation) and evaluated it once on the 450 test images: **84.89% accuracy, 81.81% macro-F1**. All tests pass | Evaluate the locked SVM versions on test, choose the deployment model and add the CNN to the Streamlit interface |
 | 6 December 2026 | Downloaded the published v5 bundle, confirmed it reproduces all 453 recorded validation predictions, and evaluated it once on the 450 test images: 83.11% accuracy, 79.51% macro-F1, against the CNN ensemble's 84.89% / 81.81%. Exact McNemar p = 0.41 (not significant) | Choose the deployment model and add the CNN to the Streamlit interface |
+| 7 December 2026 | Added the Smart check (CNN with V5 fallback below 50% CNN confidence) to the Streamlit app. Settings chosen on validation only; test estimate 86.22% accuracy and 83.24% macro-F1, with 60 of 450 photos flagged for checking. Verified in the browser; all tests pass | Publish CNN bundles for Streamlit Cloud; confirm on new images |

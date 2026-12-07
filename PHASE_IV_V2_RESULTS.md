@@ -45,6 +45,23 @@ v5 was evaluated once on the same 450 test images on 6 December 2026, using the 
 
 Reports: [v5 test metrics](reports/v5-final-test/metrics.json), [predictions](reports/v5-final-test/test_predictions.csv), [confusion matrix](reports/v5-final-test/confusion_matrix.csv), [run record](reports/v5-final-test/run.json).
 
+## Smart check (confidence-based fallback)
+
+Added on 7 December 2026 to the Streamlit app ([leaflab/fallback.py](leaflab/fallback.py), [INTERFACE.md](INTERFACE.md#smart-check-cnn--v5-fallback)). The CNN ensemble answers when its top probability is at least the threshold. Otherwise V5 is consulted: if both agree the answer is kept but flagged for checking; if they disagree, the answer comes from the model with the higher validation precision for the category it predicted, and the result is marked uncertain.
+
+**Settings chosen on validation only** ([config](reports/fallback/config.json), [threshold search](reports/fallback/threshold_search_val.json)). Thresholds from 50% to 95% were compared by validation macro-F1, then accuracy, then the higher threshold. 50% was selected, but 50–70% differed by at most one validation image. The tie-break uses validation precision, not the test per-category results reported above. V5 does not output probabilities (its SVM was trained without them), so its answer, not a confidence, is used.
+
+| Data | Accuracy | Macro-F1 | Confident | Agreed (flagged) | Uncertain (flagged) |
+|---|---:|---:|---:|---:|---:|
+| Validation (selection) | 88.96% | 84.97% | 411, 93.7% correct | 16, 37.5% correct | 26, 46.2% correct |
+| Test (estimate) | **86.22%** (388/450) | **83.24%** | 390, 90.8% correct | 28, 75.0% correct | 32, 40.6% correct |
+
+On test, the fallback changed 12 CNN answers: 8 became correct and 2 became incorrect. It is 6 images above the CNN alone and 14 above V5. Because both models' test results were known when the rule was designed, the test figure is an **estimate**: the settings were not tuned on test, but the idea was chosen after seeing test results. A confirmation needs new images.
+
+The main benefit is the **flag**: confident answers were right about 91% of the time on test, while the 60 flagged photos were right about 57% of the time, so the flag points users to the photos that need an expert. Agreement between the models after a low-confidence CNN answer is not strong evidence on its own (37.5% correct on validation), so the app asks users to double-check those too.
+
+Reports: [validation](reports/fallback/validation_metrics.json) and [test](reports/fallback/test_metrics.json) metrics, with per-image decisions in `validation_decisions.csv` and `test_decisions.csv`.
+
 ## What changed from C1
 
 The plan, including the selection rule and the single test evaluation, was written to [reports/cnn-v2-plan.json](reports/cnn-v2-plan.json) before any v2 training run. The architecture is unchanged (four convolution blocks, 32/64/128/256 filters). The training changes, all implemented in [leaflab/cnn.py](leaflab/cnn.py):
@@ -119,4 +136,4 @@ Model bundles `runs/cnn-pre-v2`, `runs/cnn-pre-v2-seed7` and `runs/cnn-pre-v2-se
 & ./.venv/Scripts/python.exe -m leaflab cnn-predict --model runs/cnn-pre-v2 runs/cnn-pre-v2-seed7 runs/cnn-pre-v2-seed21 --image 'path/to/leaf.jpg'
 ```
 
-**Next steps:** choose the deployment model (CNN and v5 are statistically similar on test; the CNN is smaller and stronger on healthy, pest and nematode) and connect the CNN ensemble to the Streamlit interface.
+**Next steps:** confirm the Smart check on newly collected images, and publish the CNN bundles as release assets so the Smart check also runs on Streamlit Cloud.
