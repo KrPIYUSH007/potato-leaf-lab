@@ -143,17 +143,34 @@ for model in catalog:
 by_version = {model['version']: model for model in catalog}
 available = [model['version'] for model in catalog if model['ready']]
 fallback_config = load_config(PROJECT_ROOT)
-smart_ready = bool(fallback_config and 5 in available and all(
+cnn_ready = bool(fallback_config and all(
     path in published_cnn_models(PROJECT_ROOT)
     or ((PROJECT_ROOT/path/'metadata.json').is_file() and (PROJECT_ROOT/path/'model.pt').is_file())
     for path in fallback_config['cnn_models']))
+smart_ready = cnn_ready and 5 in available
+comparison_models = dict(by_version)
+if cnn_ready:
+    try:
+        cnn_metrics = json.loads((PROJECT_ROOT/'reports/cnn-final-ensemble-val/metrics.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        cnn_metrics = {}
+    comparison_models['cnn'] = {
+        'name': 'Custom CNN · three-model ensemble', 'ready': True,
+        'signature': cnn_signature(tuple(fallback_config['cnn_models'])),
+        'metrics': cnn_metrics, 'status': 'Ready / downloads on first use',
+        'score_source': 'Recorded CNN validation'}
+comparison_options = available + (['cnn'] if cnn_ready else [])
+
+
+def comparison_label(version):
+    return 'Custom CNN' if version == 'cnn' else f'V{version}'
 title, status = st.columns([4, 1], vertical_alignment='center')
 with title:
     st.markdown('<div class="eyebrow">Potato Leaf Lab</div>', unsafe_allow_html=True)
     st.title('Your potato leaf workspace')
     st.write('Check a leaf, review your results and explore the models behind them.')
 with status:
-    st.markdown(f'<span class="ready-pill">{len(available)} models available</span>', unsafe_allow_html=True)
+    st.markdown(f'<span class="ready-pill">{len(comparison_options)} models available</span>', unsafe_allow_html=True)
 
 dashboard_tab, test_tab, comparison_tab, history_tab, guide_tab = st.tabs(
     ['Overview', 'Check a leaf', 'Model lab', 'Session history', 'Leaf guide'])
@@ -218,31 +235,37 @@ with test_tab:
             else:
                 if published:
                     st.caption('Saved models download on first use. The first prediction can take longer.')
-                selected = st.multiselect('Models to test', available,
+                selected = st.multiselect('Models to test', comparison_options,
                                           default=[5] if 5 in available else available[-1:],
-                                          format_func=lambda v: f'V{v} · {by_version[v]["name"]}',
+                                          format_func=lambda v: f'{comparison_label(v)} · {comparison_models[v]["name"]}',
                                           key='selected_models')
                 if not available:
                     st.warning('No runnable model bundles were found. Add the saved model files to this project.')
                 fingerprint = hashlib.sha256(image_bytes or b'').hexdigest()
                 result_key = json.dumps([fingerprint, selected, device,
-                                         [by_version[v]['signature'] for v in selected]])
+                                         [comparison_models[v]['signature'] for v in selected]])
                 if st.session_state.get('result_key') != result_key:
                     st.session_state.pop('predictions', None)
                 if st.button('Analyse leaf', type='primary', width='stretch', key='analyse',
                              disabled=image is None or not selected):
                     results, errors = [], []
                     for version in selected:
-                        entry = by_version[version]
-                        with st.spinner(f'Running V{version}…'):
+                        entry = comparison_models[version]
+                        label = comparison_label(version)
+                        with st.spinner(f'Running {label}…'):
                             started = time.perf_counter()
                             try:
-                                predictor = load_predictor(entry['path'], device, entry['signature'], version)
-                                category = predictor.predict(image)
-                                results.append({'model': f'V{version}', 'category': category,
+                                if version == 'cnn':
+                                    probabilities = load_cnn_ensemble(tuple(fallback_config['cnn_models']), device,
+                                                                      entry['signature']).probabilities(image)
+                                    category = max(probabilities, key=probabilities.get)
+                                else:
+                                    predictor = load_predictor(entry['path'], device, entry['signature'], version)
+                                    category = predictor.predict(image)
+                                results.append({'model': label, 'category': category,
                                                 'seconds': time.perf_counter()-started})
                             except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
-                                errors.append(f'V{version} could not run: {error}')
+                                errors.append(f'{label} could not run: {error}')
                     st.session_state.update(predictions=results, prediction_errors=errors,
                                             result_key=result_key)
                     if results:
@@ -297,13 +320,13 @@ with test_tab:
             st.caption(f'Model files or prediction integration are needed for {", ".join(missing)}.')
 
 with comparison_tab:
-    st.subheader('Five versions, one validation set')
+    st.subheader('SVM versions and custom CNN · one validation set')
     st.write('Recorded performance on 453 validation images. Validation scores are optimistic because '
              'settings were chosen on them; see the final test results below.')
     records = []
-    for model in catalog:
+    for version, model in comparison_models.items():
         metrics = model['metrics']
-        records.append({'Version': f'V{model["version"]}', 'Model': model['name'],
+        records.append({'Version': comparison_label(version), 'Model': model['name'],
                         'Accuracy (%)': 100*metrics['accuracy'] if 'accuracy' in metrics else None,
                         'Macro-F1 (%)': 100*metrics['macro_f1'] if 'macro_f1' in metrics else None,
                         'Live testing': model['status'],

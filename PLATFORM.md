@@ -35,3 +35,5 @@ to show the platform. The existing main deployment is not changed by local work.
 
 Next product milestones: independent-photo verification, team review and deployment,
 then authentication and persistent storage if shared accounts/history are required.
+
+Custom CNN is also a standalone live comparison option beside V1-V5. It runs the three-seed CNN ensemble without consulting V5 and appears in the validation table, result exports and session history.
