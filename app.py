@@ -14,6 +14,7 @@ from leaflab.inference import (PROJECT_ROOT, ImagePredictor, decode_image,
                                model_catalog, validation_reference, validation_samples)
 from leaflab.cloud import ensure_cnn_model, ensure_model, published_cnn_models, published_models
 from leaflab.fallback import NEMATODE_ADVICE, CNNEnsemble, decide, load_config, nematode_alert
+from leaflab.platform_ui import dashboard, guide, history, remember_result
 
 st.set_page_config(page_title='Potato Leaf Lab', page_icon='🌿', layout='wide')
 st.markdown('''<style>
@@ -87,6 +88,7 @@ def render_smart_check(image, image_name, sample_label, device, config, v5_entry
             decision = decide(probabilities, second_opinion, config)
             decision.update(probabilities=probabilities, seconds=time.perf_counter()-started)
             st.session_state.update(smart_result=decision, smart_error=None, smart_key=smart_key)
+            remember_result(st.session_state, image_name, 'Smart check', [decision])
         except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
             st.session_state.update(smart_result=None, smart_error=f'Smart check could not run: {error}',
                                     smart_key=smart_key)
@@ -148,12 +150,15 @@ smart_ready = bool(fallback_config and 5 in available and all(
 title, status = st.columns([4, 1], vertical_alignment='center')
 with title:
     st.markdown('<div class="eyebrow">Potato Leaf Lab</div>', unsafe_allow_html=True)
-    st.title('Test a leaf image')
-    st.write('Upload a potato leaf photo or try a validation sample.')
+    st.title('Your potato leaf workspace')
+    st.write('Check a leaf, review your results and explore the models behind them.')
 with status:
     st.markdown(f'<span class="ready-pill">{len(available)} models available</span>', unsafe_allow_html=True)
 
-test_tab, comparison_tab = st.tabs(['Test models', 'Compare versions'])
+dashboard_tab, test_tab, comparison_tab, history_tab, guide_tab = st.tabs(
+    ['Overview', 'Check a leaf', 'Model lab', 'Session history', 'Leaf guide'])
+with dashboard_tab:
+    dashboard(PROJECT_ROOT, available, smart_ready)
 with test_tab:
     image_column, result_column = st.columns([1.1, 1], gap='large')
     image_bytes, image_name, sample_label = None, '', None
@@ -240,6 +245,8 @@ with test_tab:
                                 errors.append(f'V{version} could not run: {error}')
                     st.session_state.update(predictions=results, prediction_errors=errors,
                                             result_key=result_key)
+                    if results:
+                        remember_result(st.session_state, image_name, 'Compare models', results)
                 for error in st.session_state.get('prediction_errors', []) if st.session_state.get('result_key') == result_key else []:
                     st.error(error)
                 results = st.session_state.get('predictions', [])
@@ -308,7 +315,8 @@ with comparison_tab:
                'Earlier teammate results are preserved in the project reports.')
 
     st.subheader('Final test results')
-    st.write('Scored once on the 450 reserved test images, after each model was locked.')
+    st.write('CNN and V5 were evaluated on 450 held-out images after locking each model. '
+             'Smart check is a later combined-system estimate.')
     test_rows = []
     for label, report in [('Smart check (CNN + V5 fallback)', 'reports/fallback/test_metrics.json'),
                           ('Custom CNN, three-model ensemble', 'reports/cnn-final-test/metrics.json'),
@@ -327,3 +335,9 @@ with comparison_tab:
         st.caption('The Smart check settings were chosen on validation data only, but its test score was measured '
                    "after both models' test scores were known, so treat it as an estimate. "
                    'V1–V4 were not evaluated on test.')
+
+with history_tab:
+    history()
+
+with guide_tab:
+    guide()

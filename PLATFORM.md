@@ -1,0 +1,37 @@
+# Potato Leaf Lab platform
+
+The platform serves both leaf-photo checking and team demonstrations. Start it with
+`run_app.bat` or `.venv/Scripts/python.exe -m streamlit run app.py` from this repository.
+
+## Workspaces
+
+- **Overview:** dataset size, model availability, workflow and measured test results.
+- **Check a leaf:** upload JPG/PNG/WebP, run Smart check or compare V1–V5, inspect uncertainty and export results.
+- **Model lab:** validation comparisons and final test results with the Smart check estimate identified separately.
+- **Session history:** latest 200 prediction rows from completed checks, CSV export and clear-history control.
+- **Leaf guide:** seven category explanations, metric definitions and how to handle uncertain answers.
+
+History belongs to the current Streamlit session. It is not shared between users,
+does not retain uploaded image files, and can disappear when a session ends. CSV
+exports allow users to keep their results. No login, persistent history database,
+or photo storage has been added.
+
+## Model behavior
+
+This platform uses the existing trained bundles and decision rule. It does not
+retrain models or change their predictions. Smart check downloads the three CNN
+bundles on first use; it requests V5 when CNN confidence is below 50%. The existing
+nematode caution and validation-reference checks remain available.
+
+The dashboard reads saved reports. It does not rerun test evaluation. CNN and V5
+have final test measurements; Smart check's later combination is an estimate
+requiring confirmation on independent photos.
+
+## Delivery
+
+Changes are on `codex/platform-workspace`, based on `cnn-training`. The deployed
+Streamlit service must use this branch or a main branch containing these changes
+to show the platform. The existing main deployment is not changed by local work.
+
+Next product milestones: independent-photo verification, team review and deployment,
+then authentication and persistent storage if shared accounts/history are required.
