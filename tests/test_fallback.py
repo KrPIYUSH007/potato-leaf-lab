@@ -1,4 +1,5 @@
 """Checks for the CNN -> V5 confidence-based fallback and its Smart check interface."""
+import hashlib
 import json
 from pathlib import Path
 
@@ -81,7 +82,8 @@ def test_smart_check_mode_in_app(monkeypatch, tmp_path):
     for name in ('cnn-a', 'cnn-b'):
         (tmp_path / 'runs' / name).mkdir(parents=True)
         (tmp_path / 'runs' / name / 'model.pt').write_bytes(b'weights')
-        (tmp_path / 'runs' / name / 'metadata.json').write_text(json.dumps({'name': name}))
+        (tmp_path / 'runs' / name / 'metadata.json').write_text(json.dumps(
+            {'name': name, 'model_sha256': hashlib.sha256(b'weights').hexdigest()}))
     (tmp_path / 'reports/fallback').mkdir(parents=True)
     (tmp_path / 'reports/fallback/config.json').write_text(json.dumps(
         {**CONFIG, 'cnn_models': ['runs/cnn-a', 'runs/cnn-b']}))

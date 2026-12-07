@@ -20,13 +20,13 @@ To install the tested application dependencies into the existing Python 3.12 env
 
 ## Smart check (CNN + V5 fallback)
 
-When the custom CNN bundles (`runs/cnn-pre-v2`, `runs/cnn-pre-v2-seed7`, `runs/cnn-pre-v2-seed21`), V5 and `reports/fallback/config.json` are present, **Analyse your leaf** opens in **Smart check** mode:
+When the custom CNN bundles (`runs/cnn-pre-v2`, `runs/cnn-pre-v2-seed7`, `runs/cnn-pre-v2-seed21`) and V5 are present locally or published, and `reports/fallback/config.json` exists, **Analyse your leaf** opens in **Smart check** mode:
 
 1. The three-model CNN ensemble classifies the photo.
 2. If it is at least **50%** sure, its answer is shown as a **confident result**.
 3. Otherwise V5 also classifies the photo. If both agree, the answer is shown with a **please double-check** warning. If they disagree, the app shows the answer of the model that was more reliable on validation for the category it predicted, and marks the result **uncertain**.
 
-The result shows the CNN's top three category probabilities, which model decided and whether V5 was consulted. **Download result** saves these details as CSV. The threshold and tie-break were chosen on validation data only (`scripts/build_fallback.py select`); the rule is in [leaflab/fallback.py](leaflab/fallback.py) and its results are in [Phase IV v2 results](PHASE_IV_V2_RESULTS.md#smart-check-confidence-based-fallback). Without the CNN bundles (for example on Streamlit Cloud, where they are not yet published) only **Compare models** is offered.
+The result shows the CNN's top three category probabilities, which model decided and whether V5 was consulted. **Download result** saves these details as CSV. The threshold and tie-break were chosen on validation data only (`scripts/build_fallback.py select`); the rule is in [leaflab/fallback.py](leaflab/fallback.py) and its results are in [Phase IV v2 results](PHASE_IV_V2_RESULTS.md#smart-check-confidence-based-fallback). On a fresh server, such as Streamlit Cloud, the CNN bundles download from the project's GitHub release on first use (about 14 MB, hash-verified; see [STREAMLIT_CLOUD.md](STREAMLIT_CLOUD.md)).
 
 ## Test a photo
 

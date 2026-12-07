@@ -136,4 +136,6 @@ Model bundles `runs/cnn-pre-v2`, `runs/cnn-pre-v2-seed7` and `runs/cnn-pre-v2-se
 & ./.venv/Scripts/python.exe -m leaflab cnn-predict --model runs/cnn-pre-v2 runs/cnn-pre-v2-seed7 runs/cnn-pre-v2-seed21 --image 'path/to/leaf.jpg'
 ```
 
-**Next steps:** confirm the Smart check on newly collected images, and publish the CNN bundles as release assets so the Smart check also runs on Streamlit Cloud.
+The three CNN bundles are published in the `inference-models-v1` GitHub release for Streamlit Cloud (see [STREAMLIT_CLOUD.md](STREAMLIT_CLOUD.md)).
+
+**Next steps:** confirm the Smart check on newly collected images.

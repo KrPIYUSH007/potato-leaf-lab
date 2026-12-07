@@ -4,7 +4,6 @@ import hashlib
 import io
 import json
 import time
-from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -13,7 +12,7 @@ from PIL import UnidentifiedImageError
 
 from leaflab.inference import (PROJECT_ROOT, ImagePredictor, decode_image,
                                model_catalog, validation_reference, validation_samples)
-from leaflab.cloud import ensure_model, published_models
+from leaflab.cloud import ensure_cnn_model, ensure_model, published_cnn_models, published_models
 from leaflab.fallback import CNNEnsemble, decide, load_config
 
 st.set_page_config(page_title='Potato Leaf Lab', page_icon='🌿', layout='wide')
@@ -42,12 +41,17 @@ def load_predictor(path, device, signature, version):
 
 
 @st.cache_resource(show_spinner=False, max_entries=1)
-def load_cnn_ensemble(paths, device, signature):
-    return CNNEnsemble(list(paths), device)
+def load_cnn_ensemble(relative_paths, device, signature):
+    for path in relative_paths:
+        ensure_cnn_model(PROJECT_ROOT, path)
+    return CNNEnsemble([str(PROJECT_ROOT/path) for path in relative_paths], device)
 
 
-def cnn_signature(paths):
-    return json.dumps([(Path(path)/'metadata.json').read_text(encoding='utf-8') for path in paths])
+def cnn_signature(relative_paths):
+    published = published_cnn_models(PROJECT_ROOT)
+    return json.dumps([published[path]['artifacts'] if path in published
+                       else (PROJECT_ROOT/path/'metadata.json').read_text(encoding='utf-8')
+                       for path in relative_paths], sort_keys=True)
 
 
 STATUS_TEXT = {
@@ -63,7 +67,7 @@ STATUS_TEXT = {
 def render_smart_check(image, image_name, sample_label, device, config, v5_entry):
     st.caption(f'The custom CNN answers when it is at least {config["threshold"]:.0%} sure. '
                'Otherwise V5 gives a second opinion and the result is flagged for checking.')
-    paths = tuple(str(PROJECT_ROOT/path) for path in config['cnn_models'])
+    paths = tuple(config['cnn_models'])
     signature = cnn_signature(paths)
     fingerprint = hashlib.sha256(image_bytes or b'').hexdigest()
     smart_key = json.dumps([fingerprint, device, signature, v5_entry['signature'], config['threshold']])
@@ -72,7 +76,7 @@ def render_smart_check(image, image_name, sample_label, device, config, v5_entry
     if st.button('Analyse leaf', type='primary', width='stretch', key='analyse_smart', disabled=image is None):
         started = time.perf_counter()
         try:
-            with st.spinner('Running the CNN…'):
+            with st.spinner('Running the CNN (downloads about 14 MB on first use)…'):
                 probabilities = load_cnn_ensemble(paths, device, signature).probabilities(image)
 
             def second_opinion():
@@ -135,7 +139,8 @@ by_version = {model['version']: model for model in catalog}
 available = [model['version'] for model in catalog if model['ready']]
 fallback_config = load_config(PROJECT_ROOT)
 smart_ready = bool(fallback_config and 5 in available and all(
-    (PROJECT_ROOT/path/'metadata.json').is_file() and (PROJECT_ROOT/path/'model.pt').is_file()
+    path in published_cnn_models(PROJECT_ROOT)
+    or ((PROJECT_ROOT/path/'metadata.json').is_file() and (PROJECT_ROOT/path/'model.pt').is_file())
     for path in fallback_config['cnn_models']))
 title, status = st.columns([4, 1], vertical_alignment='center')
 with title:
