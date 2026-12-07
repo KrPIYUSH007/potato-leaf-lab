@@ -1,6 +1,6 @@
 # Potato Leaf Lab — Development Tracker
 
-Last updated: 29 November 2026 (Asia/Calcutta)
+Last updated: 7 December 2026 (Asia/Calcutta)
 
 ## Project scope
 
@@ -243,7 +243,7 @@ Milestone: a reproducible application, complete report and presentation ready fo
 
 ## Evidence and file locations
 
-The original project folder is `C:/Users/Lenovo/.codex/visualizations/2026/10/26/01a1786e-86f2-7302-8d81-eebdce12c1bb/potato-leaf-lab`. Continue all development and tracker updates in this existing checkout. It contains the source code, local raw dataset, audit reports, research documents and latest presentation. GitHub contains the source code, tracker, reports and review documents. Raw dataset files remain local under the existing dataset exclusion rule.
+The original project folder is `C:/Users/Lenovo/code/potato-leaf-lab`. Continue all development and tracker updates in this existing checkout. It contains the source code, local raw dataset, audit reports, research documents and latest presentation. GitHub contains the source code, tracker, reports and review documents. Raw dataset files remain local under the existing dataset exclusion rule.
 
 - [Phase I scope document](PHASE_I_RESEARCH_AND_SCOPE.md)
 - [Phase II results](PHASE_II_RESULTS.md)
@@ -289,3 +289,5 @@ Update this file after each development task with the date, completed checklist 
 | 7 December 2026 | Added the Smart check (CNN with V5 fallback below 50% CNN confidence) to the Streamlit app. Settings chosen on validation only; test estimate 86.22% accuracy and 83.24% macro-F1, with 60 of 450 photos flagged for checking. Verified in the browser; all tests pass | Publish CNN bundles for Streamlit Cloud; confirm on new images |
 | 7 December 2026 | Published the three CNN bundles as release assets with hashes pinned in `cloud-models.json`; the app downloads them on first Smart check use. A fresh download gave identical probabilities; 54 tests pass | Merge into `main` to update Streamlit Cloud; confirm Smart check on new images |
 | 7 December 2026 | Added a nematode caution to the app (nematode answer, V5 nematode, or CNN nematode probability at least 10%; shown on 14/453 validation photos, covering 8/9 nematode photos) with root-check advice. Searched online for more nematode leaf photos; none were independent of this dataset. 56 tests pass | Report nematode as a documented limitation |
+
+| 7 December 2026 | Pulled main (already current) and checked out the newer cnn-training branch at f10cc8e without merging main. Recomputed saved CNN test results (382/450, 84.89%, macro-F1 81.81%) and Smart check estimates (388/450, 86.22%, macro-F1 83.24%). The test partition has now been evaluated; older reserved-test checklist text is historical. | Confirm Smart check on independent new images and review the branch for merging into main |
