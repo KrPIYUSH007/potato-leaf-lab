@@ -65,6 +65,34 @@ STATUS_TEXT = {
 }
 
 
+def render_cnn_explanation(image, category, device, config, key):
+    st.markdown('**Explain the CNN prediction**')
+    st.caption(f'Grad-CAM for CNN category: {category.title()}. This explains the CNN only, '
+               'including when Smart check displays a different V5 answer.')
+    if st.button('Explain CNN prediction', key=f'gradcam_{key}'):
+        try:
+            from leaflab.gradcam import explain
+            paths = tuple(config['cnn_models'])
+            with st.spinner('Calculating Grad-CAM across the CNN ensemble and image views…'):
+                ensemble = load_cnn_ensemble(paths, device, cnn_signature(paths))
+                explanation = explain(ensemble, image, category)
+            left, right = st.columns(2)
+            left.image(explanation['crop'], caption='Exact crop analyzed by the CNN', width='stretch')
+            right.image(explanation['overlay'], caption=f'Grad-CAM · {category.title()}', width='stretch')
+            if not explanation['has_signal']:
+                st.info('No positive Grad-CAM signal was found for this category.')
+            st.caption('Warm regions contributed to the selected CNN category. Maps combine all three '
+                       'models and align their original/horizontal/vertical views. Heatmap intensity '
+                       'is relative, not probability or confirmed disease location. Background patterns '
+                       'may influence the model. The full uploaded photo is cropped before prediction.')
+            output = io.BytesIO()
+            explanation['overlay'].save(output, format='PNG')
+            st.download_button('Download Grad-CAM', output.getvalue(), f'cnn_{category}_gradcam.png',
+                               'image/png', key=f'gradcam_download_{key}')
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
+            st.error(f'Explanation could not run: {error}')
+
+
 def render_smart_check(image, image_name, sample_label, device, config, v5_entry):
     st.caption(f'The custom CNN answers when it is at least {config["threshold"]:.0%} sure. '
                'Otherwise V5 gives a second opinion and the result is flagged for checking.')
@@ -132,6 +160,7 @@ def render_smart_check(image, image_name, sample_label, device, config, v5_entry
                      result['category'] == sample_label if sample_label else ''])
     st.download_button('Download result', output.getvalue(), 'leaf_smart_check.csv', mime='text/csv',
                        key='download_smart')
+    render_cnn_explanation(image, result['cnn_category'], device, config, 'smart')
 
 
 catalog = model_catalog()
@@ -315,6 +344,9 @@ with test_tab:
                                      for row in results)
                     st.download_button('Download predictions', output.getvalue(), 'leaf_predictions.csv',
                                        mime='text/csv', key='download_predictions')
+                    cnn_result = next((row for row in results if row['model'] == 'Custom CNN'), None)
+                    if cnn_result:
+                        render_cnn_explanation(image, cnn_result['category'], device, fallback_config, 'compare')
         missing = [f'V{entry["version"]}' for entry in catalog if not entry['ready']]
         if missing:
             st.caption(f'Model files or prediction integration are needed for {", ".join(missing)}.')

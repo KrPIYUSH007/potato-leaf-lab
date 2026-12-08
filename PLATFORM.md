@@ -37,3 +37,5 @@ Next product milestones: independent-photo verification, team review and deploym
 then authentication and persistent storage if shared accounts/history are required.
 
 Custom CNN is also a standalone live comparison option beside V1-V5. It runs the three-seed CNN ensemble without consulting V5 and appears in the validation table, result exports and session history.
+
+Grad-CAM: Smart check and standalone CNN results offer Explain CNN prediction. Heatmaps explain the CNN category, never V5's SVM answer. They use the final spatial feature layer and gradients of the chosen class probability, sum equally weighted ensemble/view contributions after reversing flips, and normalize positive evidence. The displayed 224x224 crop matches inference. PNG export is available; explanations do not retrain or modify model weights.
