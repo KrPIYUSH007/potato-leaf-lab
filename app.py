@@ -155,7 +155,7 @@ if cnn_ready:
     except (OSError, ValueError):
         cnn_metrics = {}
     comparison_models['cnn'] = {
-        'name': 'Custom CNN · three-model ensemble', 'ready': True,
+        'name': 'Three-model CNN ensemble', 'ready': True,
         'signature': cnn_signature(tuple(fallback_config['cnn_models'])),
         'metrics': cnn_metrics, 'status': 'Ready / downloads on first use',
         'score_source': 'Recorded CNN validation'}

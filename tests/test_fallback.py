@@ -128,7 +128,8 @@ def test_smart_check_mode_in_app(monkeypatch, tmp_path):
     assert (result['category'], result['status'], result['decided_by']) == ('virus', 'uncertain', 'V5')
     assert state['v5_calls'] == 1 and app.error and not app.exception
     app.radio(key='mode').set_value('Compare models').run()
-    assert app.multiselect(key='selected_models').options == ['V5 · Model 5'] and not app.exception
+    assert app.multiselect(key='selected_models').options == [
+        'V5 · Model 5', 'Custom CNN · Three-model CNN ensemble'] and not app.exception
 
 
 def test_nematode_alert_rules():
