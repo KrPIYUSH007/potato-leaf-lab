@@ -29,9 +29,9 @@ requiring confirmation on independent photos.
 
 ## Delivery
 
-Changes are on `codex/platform-workspace`, based on `cnn-training`. The deployed
-Streamlit service must use this branch or a main branch containing these changes
-to show the platform. The existing main deployment is not changed by local work.
+The platform and CNN work were fast-forwarded into `main` on 8 December 2026.
+The Streamlit Cloud application tracks main at https://potatoleafdetection.streamlit.app/.
+The predeployment interface, cloud, fallback and platform suite passed 23 tests.
 
 Next product milestones: independent-photo verification, team review and deployment,
 then authentication and persistent storage if shared accounts/history are required.
