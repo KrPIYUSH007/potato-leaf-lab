@@ -39,13 +39,14 @@ def dashboard(root, available, smart_ready):
                    'The app does not verify that a photo contains a potato leaf.')
     with right, st.container(border=True):
         st.subheader('How the platform decides')
-        st.write('Three custom CNN models vote together. When their confidence is below 50%, '
+        config = json.loads((root/'reports/fallback/config.json').read_text(encoding='utf-8')) if (root/'reports/fallback/config.json').is_file() else {'threshold': .7}
+        st.write(f'Three custom CNN models vote together. When their confidence is below {config["threshold"]:.0%}, '
                  'V5 provides a second opinion. Low-confidence cases are flagged for checking.')
         st.caption('Confidence is a model score, not a guarantee that the diagnosis is correct.')
     st.subheader('Measured performance')
     for label, relative in [('Custom CNN ensemble · final test', 'reports/cnn-final-test/metrics.json'),
                             ('V5 · final test', 'reports/v5-final-test/metrics.json'),
-                            ('Smart check · test estimate', 'reports/fallback/test_metrics.json')]:
+                            ('Smart check · historical 50% threshold', 'reports/fallback/test_metrics.json')]:
         try:
             metric = json.loads((root/relative).read_text(encoding='utf-8'))
         except (OSError, ValueError):
@@ -55,7 +56,7 @@ def dashboard(root, available, smart_ready):
             title.write(label)
             accuracy.metric('Accuracy', f'{metric["accuracy"]:.2%}')
             f1.metric('Macro-F1', f'{metric["macro_f1"]:.2%}')
-    st.caption('450 test images. Smart check was designed after the individual test results were known; '
+    st.caption('450 test images. Smart check results shown used the old 50% threshold; the current 70% rule has not been evaluated. Smart check was designed after the individual test results were known; '
                'its score needs confirmation on new images. The CNN–V5 accuracy gap is not statistically conclusive.')
 
 

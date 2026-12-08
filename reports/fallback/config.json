@@ -1,7 +1,7 @@
 {
   "created_at_utc": "2026-12-07T16:41:37.972494+00:00",
   "description": "CNN ensemble answers when confident; otherwise V5 is consulted (see leaflab/fallback.py)",
-  "threshold": 0.5,
+  "threshold": 0.7,
   "precision": {
     "cnn": {
       "bacteria": 0.9518072289156626,
@@ -28,11 +28,12 @@
     "runs/cnn-pre-v2-seed21"
   ],
   "second_model_version": 5,
-  "selected_on": "validation (453 images) only; highest macro-F1, then accuracy, then higher threshold",
+  "selected_on": "User-requested operating threshold of 70% on 8 December 2026; not selected by validation search. Category precision remains from validation.",
   "manifest_sha256": "9dbbe9a5bdcafce0cf9ce7d9ed8467b9fcecb5d3e79543e77c054314415ceb75",
   "cnn_model_sha256": [
     "e2aa26eb6f929e69c2e43ba8d00a62fe0542b2fb1940191ee94f3d8713e7ad1c",
     "734cfb6cb8be3acbde3fd6c10c7c23cebb00c7a1500bfb3974cc12d6f75548d6",
     "7ae2ec47c697ba6082ed71aa5d632feb9307d210e50dff72f89d2960e376523a"
-  ]
+  ],
+  "previous_threshold": 0.5
 }

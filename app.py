@@ -357,7 +357,7 @@ with comparison_tab:
                        'validation_category_precision_percent.csv', 'text/csv', key='download_precision')
     st.caption('Percentages are historical validation precision, not confidence for a new photo '
                'or final test accuracy. Missing report values are left blank.')
-    st.info('Smart check uses only the Custom CNN and V5 values. Below 50% CNN confidence, '
+    st.info(f'Smart check uses only the Custom CNN and V5 values. Below {(fallback_config or {"threshold": .7})["threshold"]:.0%} CNN confidence, '
             'if they disagree, it compares each model’s precision for the category that model '
             'predicted. The higher value wins; the answer is still marked uncertain. '
             'For example: CNN Pest 82.95% versus V5 Virus 90.48% → show Virus. '
@@ -370,7 +370,7 @@ with comparison_tab:
     st.write('CNN and V5 were evaluated on 450 held-out images after locking each model. '
              'Smart check is a later combined-system estimate.')
     test_rows = []
-    for label, report in [('Smart check (CNN + V5 fallback)', 'reports/fallback/test_metrics.json'),
+    for label, report in [('Smart check · historical 50% threshold', 'reports/fallback/test_metrics.json'),
                           ('Custom CNN, three-model ensemble', 'reports/cnn-final-test/metrics.json'),
                           ('V5 · ConvNeXt-Tiny + SVM', 'reports/v5-final-test/metrics.json')]:
         try:
@@ -384,7 +384,7 @@ with comparison_tab:
         st.dataframe(pd.DataFrame(test_rows), hide_index=True, width='stretch',
                      column_config={'Accuracy (%)': st.column_config.NumberColumn(format='%.2f'),
                                     'Macro-F1 (%)': st.column_config.NumberColumn(format='%.2f')})
-        st.caption('The Smart check settings were chosen on validation data only, but its test score was measured '
+        st.caption('The Smart check score shown is historical, using a 50% threshold; the current 70% rule has not been evaluated. The original settings were chosen on validation data only, but its test score was measured '
                    "after both models' test scores were known, so treat it as an estimate. "
                    'V1–V4 were not evaluated on test.')
 
