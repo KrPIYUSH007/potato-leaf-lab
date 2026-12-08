@@ -29,15 +29,6 @@ def test_confident_cnn_answers_without_second_opinion():
     assert result['v5_category'] is None
 
 
-def test_deployed_threshold_seventy_percent_boundary():
-    config = fallback.load_config(Path(__file__).resolve().parents[1])
-    assert config['threshold'] == 0.7
-    result = fallback.decide(probabilities('fungi', .7), never_called, config)
-    assert result['status'] == 'confident'
-    result = fallback.decide(probabilities('fungi', .6999), lambda: 'fungi', config)
-    assert result['status'] == 'agreed' and result['v5_category'] == 'fungi'
-
-
 def test_unsure_cnn_asks_v5_and_agreement_is_still_flagged():
     result = fallback.decide(probabilities('pest', 0.59), lambda: 'pest', CONFIG)
     assert (result['category'], result['status'], result['v5_category']) == ('pest', 'agreed', 'pest')

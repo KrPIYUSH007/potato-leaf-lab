@@ -37,5 +37,3 @@ Next product milestones: independent-photo verification, team review and deploym
 then authentication and persistent storage if shared accounts/history are required.
 
 Custom CNN is also a standalone live comparison option beside V1-V5. It runs the three-seed CNN ensemble without consulting V5 and appears in the validation table, result exports and session history.
-
-On 8 December 2026, the operating CNN threshold was changed to 70% at the user's request. V5 is now consulted below 70%. The stored Smart check metrics describe the earlier 50% rule; no new performance claim is made for the 70% rule.
