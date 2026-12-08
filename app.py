@@ -337,6 +337,35 @@ with comparison_tab:
     st.caption('Local rebuild scores are shown when their runnable bundles are available. '
                'Earlier teammate results are preserved in the project reports.')
 
+    st.subheader('Category reliability · validation precision')
+    st.write('Among the validation photos a model predicted as a category, what percentage '
+             'actually belonged to that category? For example, CNN Pest precision of 82.95% '
+             'means 82.95% of its Pest predictions were correct. All models use the same '
+             '453-image validation set.')
+    precision_rows = []
+    for category in ['bacteria', 'fungi', 'healthy', 'nematode', 'pest', 'phytophthora', 'virus']:
+        row = {'Predicted category': category.title()}
+        for version, model in comparison_models.items():
+            value = model['metrics'].get('classification_report', {}).get(category, {}).get('precision')
+            row[comparison_label(version)] = 100*value if value is not None else None
+        precision_rows.append(row)
+    precision_table = pd.DataFrame(precision_rows)
+    st.dataframe(precision_table, hide_index=True, width='stretch',
+                 column_config={comparison_label(v): st.column_config.NumberColumn(format='%.2f%%')
+                                for v in comparison_models})
+    st.download_button('Download category precision', precision_table.to_csv(index=False),
+                       'validation_category_precision_percent.csv', 'text/csv', key='download_precision')
+    st.caption('Percentages are historical validation precision, not confidence for a new photo '
+               'or final test accuracy. Missing report values are left blank.')
+    st.info('Smart check uses only the Custom CNN and V5 values. Below 50% CNN confidence, '
+            'if they disagree, it compares each model’s precision for the category that model '
+            'predicted. The higher value wins; the answer is still marked uncertain. '
+            'For example: CNN Pest 82.95% versus V5 Virus 90.48% → show Virus. '
+            'An exact tie keeps the CNN answer.')
+    st.caption('Small-sample caution: V1’s 100% Nematode precision came from only two '
+               'Nematode predictions, both correct. It detected only 2 of the 9 actual '
+               'Nematode validation images, so that 100% does not mean it is best at detecting Nematode.')
+
     st.subheader('Final test results')
     st.write('CNN and V5 were evaluated on 450 held-out images after locking each model. '
              'Smart check is a later combined-system estimate.')
