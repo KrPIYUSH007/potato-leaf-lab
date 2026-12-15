@@ -97,8 +97,9 @@ class CNNEnsemble:
 
     def probabilities(self, image):
         from .imaging import resize_array
+        from .resources import MODEL_LOCK
         batch = self.torch.from_numpy(resize_array(image)).unsqueeze(0)
-        with self.lock:
+        with MODEL_LOCK, self.lock:
             values = self.cnn.ensemble_log_probs(self.models, batch, self.device)[0].exp().cpu().tolist()
         return dict(zip(CLASSES, values))
 

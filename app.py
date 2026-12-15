@@ -15,6 +15,7 @@ from leaflab.inference import (PROJECT_ROOT, ImagePredictor, decode_image,
 from leaflab.cloud import ensure_cnn_model, ensure_model, published_cnn_models, published_models
 from leaflab.fallback import NEMATODE_ADVICE, CNNEnsemble, decide, load_config, nematode_alert
 from leaflab.platform_ui import dashboard, guide, history, remember_result
+from leaflab.resources import MODEL_LOCK, TransientPredictor
 
 st.set_page_config(page_title='Potato Leaf Lab', page_icon='🌿', layout='wide')
 st.markdown('''<style>
@@ -35,17 +36,20 @@ padding:.35rem .8rem;border-radius:999px;font-size:.9rem;}
 
 @st.cache_resource(show_spinner=False, max_entries=1)
 def load_predictor(path, device, signature, version):
-    if str(version) in published_models(PROJECT_ROOT):
-        ensure_model(PROJECT_ROOT, version)
-    return ImagePredictor(path, device)
+    def create():
+        if str(version) in published_models(PROJECT_ROOT):
+            ensure_model(PROJECT_ROOT, version)
+        return ImagePredictor(path, device)
+    return TransientPredictor(create)
 
 
 
 @st.cache_resource(show_spinner=False, max_entries=1)
 def load_cnn_ensemble(relative_paths, device, signature):
-    for path in relative_paths:
-        ensure_cnn_model(PROJECT_ROOT, path)
-    return CNNEnsemble([str(PROJECT_ROOT/path) for path in relative_paths], device)
+    with MODEL_LOCK:
+        for path in relative_paths:
+            ensure_cnn_model(PROJECT_ROOT, path)
+        return CNNEnsemble([str(PROJECT_ROOT/path) for path in relative_paths], device)
 
 
 def cnn_signature(relative_paths):
@@ -246,7 +250,7 @@ with test_tab:
                     if sample_label:
                         preview.caption(f'Validation sample · Dataset label: {sample_label.title()}')
                 except (OSError, ValueError, UnidentifiedImageError):
-                    preview.error('This file could not be read as an image. Try another JPG, PNG or WebP.')
+                    preview.error('Could not open this image. Use a JPG, PNG or WebP under 20 MB and 20 megapixels.')
             else:
                 preview.info('Choose a photo above to begin.')
     with result_column:

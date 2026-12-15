@@ -27,6 +27,8 @@ MODEL_NAMES = {
 def decode_image(content):
     source = io.BytesIO(content) if isinstance(content, bytes) else content
     with Image.open(source) as image:
+        if image.width * image.height > 20_000_000:
+            raise ValueError('Please resize the photo to at most 20 megapixels before uploading.')
         return ImageOps.exif_transpose(image).convert('RGB')
 
 
@@ -134,16 +136,13 @@ class ImagePredictor:
             if Path(filename).name != filename or sha256(self.root/filename) != expected:
                 raise ValueError(f'Model artifact verification failed: {filename}')
         if self.version == 1:
-            self.extractor = feature_extractor(self.device, self.root/'feature_extractor.pt')
             self.classifier = joblib.load(self.root/'svm.joblib')
         else:
             from . import v5
-            self.extractors = {}
             for name, settings in self.metadata['backbones'].items():
                 if (name not in v5.BACKBONES or settings['weights'] != str(v5.BACKBONES[name][1])
                         or settings['transform'] != str(v5.BACKBONES[name][1].transforms())):
                     raise ValueError('Unsupported feature-extractor configuration')
-                self.extractors[name] = v5.build_extractor(name, self.root/f'{name}.pt').to(self.device)
             self.classifier = joblib.load(self.root/'classifier.joblib')
 
     def predict(self, image):
@@ -151,15 +150,28 @@ class ImagePredictor:
         with self.lock, torch.inference_mode():
             if self.version == 1:
                 tensor = WEIGHTS.transforms()(image).unsqueeze(0).to(self.device)
-                features = self.extractor(tensor).cpu().numpy()
+                extractor = feature_extractor(self.device, self.root/'feature_extractor.pt')
+                try:
+                    features = extractor(tensor).cpu().numpy()
+                finally:
+                    del extractor
                 prediction = self.classifier.predict(features)
             else:
                 from . import v5
                 features = {}
-                for name, extractor in self.extractors.items():
+                for name in self.metadata['backbones']:
                     transform = v5.BACKBONES[name][1].transforms()
-                    batch = torch.stack([transform(image), transform(ImageOps.mirror(image))])
-                    features[name] = extractor(batch.to(self.device)).mean(0, keepdim=True).cpu().numpy()
+                    extractor = v5.build_extractor(name, self.root/f'{name}.pt').to(self.device)
+                    try:
+                        # Sequential views preserve flip averaging without holding
+                        # two full sets of backbone activations at once.
+                        first = extractor(transform(image).unsqueeze(0).to(self.device)).cpu()
+                        second = extractor(transform(ImageOps.mirror(image)).unsqueeze(0).to(self.device)).cpu()
+                        features[name] = ((first + second)/2).numpy()
+                    finally:
+                        del extractor
+                        from .resources import release_memory
+                        release_memory()
                 bundle = self.classifier
                 if self.version in (2, 3, 4):
                     prediction = predict_features(bundle, features)

@@ -1,0 +1,14 @@
+{
+  "cnn_prediction_unchanged": true,
+  "gradcam_max_difference": 0.0,
+  "svm_checks": [
+    {
+      "version": 1,
+      "matched": 7
+    },
+    {
+      "version": 5,
+      "matched": 7
+    }
+  ]
+}

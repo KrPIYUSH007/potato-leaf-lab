@@ -29,3 +29,17 @@ The published files are the existing trained models, with unchanged predictions.
 If an older deployment still reports no runnable bundles, confirm that it deploys
 the latest `main` commit and reboot it from Manage app. Download failures appear
 in the prediction panel and can be retried by clicking Analyse leaf again.
+
+## Memory-constrained inference (15 December 2026)
+
+The app caches lightweight SVM handles rather than loaded SVM/backbone objects.
+A process-wide lock serializes SVM inference, CNN inference, model loading and Grad-CAM.
+SVM networks are loaded one at a time and discarded after feature extraction;
+original and flipped image views are evaluated sequentially. Saved backbone
+weights use memory-mapped loading. The small CNN ensemble remains cached.
+Grad-CAM differentiates only the final spatial features and classification head,
+so earlier convolution activations do not retain a backward graph.
+Uploads are limited to 20 MB and decoded images to 20 megapixels.
+These changes trade some latency for lower peak RAM without retraining models.
+After an out-of-memory stop, reboot the existing app after the fixed revision
+arrives on main; verify inference before treating the incident as resolved.

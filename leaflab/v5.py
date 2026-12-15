@@ -58,7 +58,7 @@ def build_extractor(name, state=None):
     else:
         model.classifier = torch.nn.Identity()
     if state is not None:
-        model.load_state_dict(torch.load(state, map_location='cpu', weights_only=True))
+        model.load_state_dict(torch.load(state, map_location='cpu', weights_only=True, mmap=True), assign=True)
     return model.eval().requires_grad_(False)
 
 

@@ -119,7 +119,7 @@ def feature_extractor(device, state_path=None):
                              init_weights=False)
     model.fc = torch.nn.Identity()
     if state_path is not None:
-        model.load_state_dict(torch.load(state_path, map_location='cpu', weights_only=True))
+        model.load_state_dict(torch.load(state_path, map_location='cpu', weights_only=True, mmap=True), assign=True)
     model.requires_grad_(False)
     return model.eval().to(device)
 
